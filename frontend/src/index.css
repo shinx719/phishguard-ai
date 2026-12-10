@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@import "@fontsource/onest/400.css";
+@import "@fontsource/onest/500.css";
+@import "@fontsource/onest/600.css";
+@import "@fontsource/onest/700.css";
+@import "@fontsource/pt-serif/400.css";
+@import "@fontsource/pt-serif/700.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Onest", system-ui, sans-serif;
+  --font-serif: "PT Serif", Georgia, serif;
+
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-signal: var(--signal);
+  --color-signal-soft: var(--signal-soft);
+  --color-low: var(--low);
+  --color-low-soft: var(--low-soft);
+  --color-medium: var(--medium);
+  --color-medium-soft: var(--medium-soft);
+  --color-high: var(--high);
+  --color-high-soft: var(--high-soft);
+}
+
+:root {
+  --paper: #f4f6f9;
+  --surface: #ffffff;
+  --sunken: #eceff4;
+  --ink: #1b2330;
+  --muted: #5b6778;
+  --line: #d9dee6;
+  --signal: #2f5bd3;
+  --signal-soft: #e3eafb;
+  --low: #1d7a45;
+  --low-soft: #e1f2e7;
+  --medium: #a86200;
+  --medium-soft: #fbeed6;
+  --high: #c0302e;
+  --high-soft: #fbe2e1;
+  --chart-legit: #257de0;
+  --chart-phish: #ec4647;
+  --chart-grid: #e6e6e6;
+  color-scheme: light;
+}
+
+.dark {
+  --paper: #121a24;
+  --surface: #18222f;
+  --sunken: #1f2a38;
+  --ink: #e6ebf1;
+  --muted: #9aa6b6;
+  --line: #2d3a4b;
+  --signal: #7c9ef0;
+  --signal-soft: #22314f;
+  --low: #4cc37f;
+  --low-soft: #173326;
+  --medium: #f0a73a;
+  --medium-soft: #3a2c14;
+  --high: #f06b68;
+  --high-soft: #41201f;
+  --chart-legit: #338ced;
+  --chart-phish: #eb6263;
+  --chart-grid: #2d3a4b;
+  color-scheme: dark;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+mark.evidence {
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 1px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+mark.evidence-high { background: var(--high-soft); box-shadow: inset 0 -2px 0 var(--high); }
+mark.evidence-medium { background: var(--medium-soft); box-shadow: inset 0 -2px 0 var(--medium); }
+mark.evidence-low { background: var(--sunken); box-shadow: inset 0 -2px 0 var(--muted); }
+mark.evidence-model { background: var(--signal-soft); box-shadow: inset 0 -2px 0 var(--signal); }
+mark.evidence-active { outline: 2px solid var(--ink); outline-offset: 1px; }
