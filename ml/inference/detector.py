@@ -129,6 +129,7 @@ class PhishingDetector:
         language = detect_script_language(text)
 
         top_phish, top_legit, totals = [], [], {}
+        known_words = sum(1 for i in X.tocsr().indices if self.names[i].startswith("word:"))
         if self.linear is not None:
             weights, intercept = self.linear
             contributions = contributions_for_row(X, weights, self.names)
@@ -146,11 +147,24 @@ class PhishingDetector:
             top_legit = [self._highlight(cleaned, c) for c in negative]
 
         warnings = []
-        model_applicable = language == "en"
-        if not model_applicable:
+        if language != "en":
             warnings.append(
                 "Модель обучена на англоязычных сообщениях. Для текста на другом языке "
-                "оценка модели менее надёжна — ориентируйтесь также на обнаруженные индикаторы."
+                "оценка модели ненадёжна — ориентируйтесь на обнаруженные индикаторы."
+            )
+        if known_words == 0:
+            warnings.append(
+                "В тексте нет ни одного слова из словаря модели, поэтому её оценка почти "
+                "не зависит от содержания сообщения."
+            )
+        # Out-of-domain input: keep the model's class and probability, but report the
+        # result as uncertain (medium risk) instead of a confident low/high level.
+        model_applicable = not warnings
+        level = risk_level(probability, self.thresholds) if model_applicable else "medium"
+        if not model_applicable:
+            warnings.append(
+                "Уровень риска установлен как «средний»: результат вне области применимости "
+                "модели и требует ручной проверки."
             )
         truncated = len(text) > MAX_MODEL_CHARS
         if truncated:
@@ -161,7 +175,7 @@ class PhishingDetector:
         return AnalysisResult(
             is_phishing=probability >= self.thresholds["decision"],
             phishing_probability=probability,
-            risk_level=risk_level(probability, self.thresholds),
+            risk_level=level,
             decision_threshold=self.thresholds["decision"],
             thresholds={k: self.thresholds[k] for k in ("low", "decision", "high")},
             language=language,

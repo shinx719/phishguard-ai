@@ -52,7 +52,7 @@ def f1_optimal_threshold(y_true, probabilities) -> float:
 
 
 def select_risk_thresholds(
-    y_true, probabilities, *, target_recall: float = 0.99, target_precision: float = 0.98
+    y_true, probabilities, *, target_recall: float = 0.995, target_precision: float = 0.995
 ) -> dict:
     """Pick risk thresholds on validation data.
 

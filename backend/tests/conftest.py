@@ -38,11 +38,12 @@ def client(make_client):
 
 
 def write_metrics(directory):
-    model = {"title": "Logistic Regression", "params": {}, "val": {"f1": 0.9},
-             "test": {"f1": 0.9}}
+    model = {"title": "Logistic Regression", "params": {}, "val": {"f1": 0.9}, "test": {"f1": 0.9}}
     (directory / "model_comparison.json").write_text(
         json.dumps({"models": {"logistic_regression": model}, "feature_config": {}}),
-        encoding="utf-8")
+        encoding="utf-8",
+    )
     (directory / "final_model.json").write_text(
         json.dumps({"model_key": "logistic_regression", "generated_at": "2026-12-10"}),
-        encoding="utf-8")
+        encoding="utf-8",
+    )

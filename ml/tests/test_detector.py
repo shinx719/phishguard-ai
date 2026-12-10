@@ -46,7 +46,22 @@ def test_non_english_warning(toy_model_dir):
     result = PhishingDetector.load(toy_model_dir).analyze("Ваша карта заблокирована")
     assert result.language == "ru"
     assert not result.model_applicable
-    assert result.warnings
+    assert result.risk_level == "medium"
+    assert len(result.warnings) >= 2
+
+
+def test_out_of_vocabulary_text_is_uncertain(toy_model_dir):
+    result = PhishingDetector.load(toy_model_dir).analyze("qwzx vbnmq plokij")
+    assert not result.model_applicable
+    assert result.risk_level == "medium"
+    assert any("словаря" in w for w in result.warnings)
+
+
+def test_placeholder_char_fragment_is_labelled():
+    from ml.inference.explain import humanize
+
+    assert humanize("char:ltok")[1] == "«ltok» — часть метки [ссылка]"
+    assert humanize("char:the ")[1] == "«the » (фрагмент символов)"
 
 
 def test_empty_text_rejected(toy_model_dir):

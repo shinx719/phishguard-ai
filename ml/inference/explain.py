@@ -74,6 +74,10 @@ def humanize(feature: str) -> tuple[str, str]:
     words = [PLACEHOLDER_TITLES.get(tok, tok) for tok in name.split(" ")]
     text = " ".join(words)
     if block == "char":
+        fragment = name.strip()
+        for token, title in PLACEHOLDER_TITLES.items():
+            if len(fragment) >= 3 and fragment in token:
+                return block, f"«{name}» — часть метки {title}"
         return block, f"«{name}» (фрагмент символов)"
     return block, text
 

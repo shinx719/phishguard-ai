@@ -18,6 +18,10 @@ RISK_TITLES = {"low": "низкий", "medium": "средний", "high": "вы�
 
 
 def _percent(value: float) -> str:
+    if value >= 0.999:
+        return "более 99,9%"
+    if value < 0.001:
+        return "менее 0,1%"
     return f"{value * 100:.1f}%".replace(".", ",")
 
 
@@ -33,7 +37,7 @@ def _factor(feature: HighlightedFeature) -> ModelFactor:
 
 def build_summary(result: AnalysisResult, indicators: list[Indicator]) -> str:
     """Explanation text built only from the real model output and detected indicators."""
-    verdict = "фишинговым" if result.is_phishing else "легитимным"
+    verdict = "фишинговое" if result.is_phishing else "легитимное"
     parts = [
         f"Модель классифицирует сообщение как {verdict}: калиброванная вероятность фишинга "
         f"{_percent(result.phishing_probability)} при пороге классификации "
@@ -63,7 +67,12 @@ def build_summary(result: AnalysisResult, indicators: list[Indicator]) -> str:
             "Модель не считает сообщение фишинговым, однако найдены индикаторы "
             "высокой важности — рекомендуется дополнительная проверка."
         )
-    if result.risk_level == "medium":
+    if not result.model_applicable:
+        parts.append(
+            "Сообщение вне области применимости модели (см. предупреждения), поэтому "
+            "результат считается неопределённым."
+        )
+    elif result.risk_level == "medium":
         parts.append("Результат попадает в зону неопределённости модели.")
     return " ".join(parts)
 

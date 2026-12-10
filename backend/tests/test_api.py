@@ -33,12 +33,13 @@ def test_analyze_phishing_and_legitimate(client):
     assert phish["explanation"]["model_factors_phishing"]
     assert phish["recommendations"]
     assert {"url_present", "url_shortener", "credential_request"} <= {
-        i["id"] for i in phish["indicators"]}
+        i["id"] for i in phish["indicators"]
+    }
     assert phish["model_version"] == "test" and phish["processing_time_ms"] >= 0
     text = phish["analyzed_text"]
     for indicator in phish["indicators"]:
         for match in indicator["matches"]:
-            assert text[match["start"]:match["end"]] == match["text"]
+            assert text[match["start"] : match["end"]] == match["text"]
     for factor in phish["explanation"]["model_factors_phishing"]:
         for span in factor["spans"]:
             assert 0 <= span["start"] < span["end"] <= len(text)
@@ -82,9 +83,12 @@ def test_history_filters_delete_and_clear(client):
 
 def test_save_to_history_false_and_settings(client):
     assert analyze(client, LEGIT, save_to_history=False).json()["id"] is None
-    assert client.put("/api/v1/settings",
-                      json={"history_enabled": False, "store_text_by_default": False}
-                      ).json()["history_enabled"] is False
+    assert (
+        client.put(
+            "/api/v1/settings", json={"history_enabled": False, "store_text_by_default": False}
+        ).json()["history_enabled"]
+        is False
+    )
     assert analyze(client, LEGIT).json()["id"] is None
     assert client.get("/api/v1/history").json()["total"] == 0
     assert client.get("/api/v1/settings").json()["history_enabled"] is False
@@ -116,8 +120,9 @@ def test_invalid_requests(client, payload, status, code):
 
 
 def test_malformed_json_and_unknown_route(client):
-    response = client.post("/api/v1/analyze", content=b"{not json",
-                           headers={"content-type": "application/json"})
+    response = client.post(
+        "/api/v1/analyze", content=b"{not json", headers={"content-type": "application/json"}
+    )
     assert_error(response, 422, "validation_error")
     assert_error(client.get("/api/v1/nope"), 404, "not_found")
 
@@ -129,8 +134,9 @@ def test_validation_error_does_not_echo_input(client):
 
 
 def test_request_body_limit(client):
-    assert_error(client.post("/api/v1/analyze", json={"text": "x" * 60_000}), 413,
-                 "payload_too_large")
+    assert_error(
+        client.post("/api/v1/analyze", json={"text": "x" * 60_000}), 413, "payload_too_large"
+    )
 
 
 @pytest.mark.parametrize(
@@ -185,8 +191,9 @@ def test_missing_model_degrades_gracefully(make_client, tmp_path):
 
 
 def upload(client, content: bytes):
-    return client.post("/api/v1/analyze/batch",
-                       files={"file": ("messages.csv", content, "text/csv")})
+    return client.post(
+        "/api/v1/analyze/batch", files={"file": ("messages.csv", content, "text/csv")}
+    )
 
 
 def test_batch_analysis(client):
