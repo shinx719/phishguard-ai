@@ -1,0 +1,24 @@
+# Local deployment: http://localhost:8080 (bound to 127.0.0.1, not exposed publicly).
+# Requires models/phishguard_model.joblib: run scripts/train.py or scripts/download_model.py.
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      PHISHGUARD_CORS_ORIGINS: '["http://localhost:8080"]'
+    volumes:
+      - phishguard-data:/app/data
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  phishguard-data:
