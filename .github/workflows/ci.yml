@@ -59,7 +59,7 @@ jobs:
       - name: Wait for API health
         run: |
           for i in $(seq 1 30); do
-            if curl -fsS http://127.0.0.1:8080/api/v1/health | tee health.json; then break; fi
+            if curl -fsS -o health.json http://127.0.0.1:8080/api/v1/health; then cat health.json; break; fi
             sleep 2
           done
           python3 -c "import json; h=json.load(open('health.json')); assert h['status']=='ok', h"
