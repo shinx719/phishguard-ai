@@ -1,0 +1,167 @@
+{
+  "sources": {
+    "nazario": {
+      "file": "Nazario.csv",
+      "rows_in_file": 1565,
+      "original_label_counts": {
+        "1": 1565
+      },
+      "rows_selected": 1565,
+      "description": "Nazario phishing corpus: real phishing e-mails"
+    },
+    "nigerian_fraud": {
+      "file": "Nigerian_Fraud.csv",
+      "rows_in_file": 3332,
+      "original_label_counts": {
+        "1": 3332
+      },
+      "rows_selected": 3332,
+      "description": "Advance-fee (419) fraud e-mails soliciting money / bank details"
+    },
+    "nazario_5_legit": {
+      "file": "Nazario_5.csv",
+      "rows_in_file": 3065,
+      "original_label_counts": {
+        "1": 1565,
+        "0": 1500
+      },
+      "rows_selected": 1500,
+      "description": "Legitimate e-mails bundled with Nazario_5 (phishing part duplicates Nazario)"
+    },
+    "nigerian_5_legit": {
+      "file": "Nigerian_5.csv",
+      "rows_in_file": 6331,
+      "original_label_counts": {
+        "1": 3332,
+        "0": 2999
+      },
+      "rows_selected": 2999,
+      "description": "Legitimate e-mails bundled with Nigerian_5"
+    },
+    "spamassassin_ham": {
+      "file": "SpamAssasin.csv",
+      "rows_in_file": 5809,
+      "original_label_counts": {
+        "0": 4091,
+        "1": 1718
+      },
+      "rows_selected": 4091,
+      "description": "SpamAssassin public corpus, ham only (spam excluded)"
+    },
+    "enron_ham": {
+      "file": "Enron.csv",
+      "rows_in_file": 29767,
+      "original_label_counts": {
+        "0": 15791,
+        "1": 13976
+      },
+      "rows_selected": 15791,
+      "description": "Enron-Spam corpus, ham only (spam excluded)"
+    },
+    "sms_smishing": {
+      "file": "Dataset_5971.zip",
+      "rows_in_file": 5971,
+      "original_label_counts": {
+        "ham": 4844,
+        "smishing": 638,
+        "spam": 489
+      },
+      "rows_selected": 5482,
+      "description": "Mishra & Soni SMS phishing dataset: ham + smishing (spam excluded)"
+    }
+  },
+  "cleaning": {
+    "rows_before": 34760,
+    "dropped_empty": 0,
+    "dropped_too_short": 1,
+    "dropped_label_conflicts": 0,
+    "dropped_duplicates": 3616,
+    "rows_after": 31143
+  },
+  "statistics": {
+    "total": 31143,
+    "label_counts": {
+      "0": 25894,
+      "1": 5249
+    },
+    "by_split_label": {
+      "train": {
+        "0": 18125,
+        "1": 3673
+      },
+      "val": {
+        "0": 3884,
+        "1": 788
+      },
+      "test": {
+        "0": 3885,
+        "1": 788
+      }
+    },
+    "by_source_label": {
+      "enron_ham": {
+        "0": 14455
+      },
+      "nazario": {
+        "1": 1533
+      },
+      "nazario_5_legit": {
+        "0": 1495
+      },
+      "nigerian_5_legit": {
+        "0": 1638
+      },
+      "nigerian_fraud": {
+        "1": 3262
+      },
+      "sms_smishing": {
+        "0": 4831,
+        "1": 454
+      },
+      "spamassassin_ham": {
+        "0": 3475
+      }
+    },
+    "by_channel_label": {
+      "email": {
+        "0": 21063,
+        "1": 4795
+      },
+      "sms": {
+        "0": 4831,
+        "1": 454
+      }
+    },
+    "language_counts": {
+      "en": 31137,
+      "mixed": 1,
+      "ru": 1,
+      "unknown": 4
+    },
+    "text_length_chars": {
+      "median": 811.0,
+      "p90": 3310.7999999999993,
+      "p99": 12178.699999999972,
+      "max": 4599695
+    },
+    "largest_group_size": 22,
+    "n_groups": 30552
+  },
+  "leakage": {
+    "train-val": {
+      "shared_exact_texts": 0,
+      "shared_groups": 0,
+      "shared_200char_prefixes": 13
+    },
+    "train-test": {
+      "shared_exact_texts": 0,
+      "shared_groups": 0,
+      "shared_200char_prefixes": 15
+    },
+    "val-test": {
+      "shared_exact_texts": 0,
+      "shared_groups": 0,
+      "shared_200char_prefixes": 4
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "_comment": "Manifest of raw data sources. Checksums are taken from the providers' public APIs (Zenodo md5, Mendeley sha256). See docs/DATASETS.md.",
+  "sources": [
+    {
+      "name": "nazario",
+      "file": "Nazario.csv",
+      "url": "https://zenodo.org/api/records/8339691/files/Nazario.csv/content",
+      "md5": "4022d055bb7cf8602f30f768f652e91e",
+      "provider": "Champa, Rabbi, Zibran. Phishing Email Curated Datasets. Zenodo, doi:10.5281/zenodo.8339691",
+      "license": "CC BY 4.0"
+    },
+    {
+      "name": "nazario_5",
+      "file": "Nazario_5.csv",
+      "url": "https://zenodo.org/api/records/8339691/files/Nazario_5.csv/content",
+      "md5": "45db8330ea4aabbf72f5199949ae03e5",
+      "provider": "Champa, Rabbi, Zibran. Phishing Email Curated Datasets. Zenodo, doi:10.5281/zenodo.8339691",
+      "license": "CC BY 4.0"
+    },
+    {
+      "name": "nigerian_fraud",
+      "file": "Nigerian_Fraud.csv",
+      "url": "https://zenodo.org/api/records/8339691/files/Nigerian_Fraud.csv/content",
+      "md5": "65fd47ae7cb4ae762e4be42b11905d63",
+      "provider": "Champa, Rabbi, Zibran. Phishing Email Curated Datasets. Zenodo, doi:10.5281/zenodo.8339691",
+      "license": "CC BY 4.0"
+    },
+    {
+      "name": "nigerian_5",
+      "file": "Nigerian_5.csv",
+      "url": "https://zenodo.org/api/records/8339691/files/Nigerian_5.csv/content",
+      "md5": "edfbbb89c40e7447f47867bcc82e72f9",
+      "provider": "Champa, Rabbi, Zibran. Phishing Email Curated Datasets. Zenodo, doi:10.5281/zenodo.8339691",
+      "license": "CC BY 4.0"
+    },
+    {
+      "name": "spamassassin",
+      "file": "SpamAssasin.csv",
+      "url": "https://zenodo.org/api/records/8339691/files/SpamAssasin.csv/content",
+      "md5": "d921e0b2333bfaa058bd38193e6b3fbd",
+      "provider": "Champa, Rabbi, Zibran. Phishing Email Curated Datasets. Zenodo, doi:10.5281/zenodo.8339691",
+      "license": "CC BY 4.0"
+    },
+    {
+      "name": "enron",
+      "file": "Enron.csv",
+      "url": "https://zenodo.org/api/records/8339691/files/Enron.csv/content",
+      "md5": "10489e0fdcc8af6fe62135c689367d40",
+      "provider": "Champa, Rabbi, Zibran. Phishing Email Curated Datasets. Zenodo, doi:10.5281/zenodo.8339691",
+      "license": "CC BY 4.0"
+    },
+    {
+      "name": "sms_smishing",
+      "file": "Dataset_5971.zip",
+      "url": "https://data.mendeley.com/public-files/datasets/f45bkkt8pr/files/edb361de-918d-469f-9106-e84823830665/file_downloaded",
+      "sha256": "9bbf3188fdad81495d8e82825648b9b63b53fc86841a3d26c02629990b233cc3",
+      "provider": "Mishra, Soni. SMS Phishing Dataset for Machine Learning and Pattern Recognition. Mendeley Data, V1, doi:10.17632/f45bkkt8pr.1",
+      "license": "CC BY 4.0"
+    }
+  ]
+}
