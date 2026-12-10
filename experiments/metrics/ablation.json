@@ -1,0 +1,229 @@
+{
+  "generated_at": "2026-12-10T16:46:37+00:00",
+  "dataset_sha256_12": "e10f4c142b65",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "cpu_count": 12,
+    "scikit_learn": "1.10.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
+  "ablation_model": "LogisticRegression(alpha=0.0625)",
+  "selected_config": {
+    "preprocessing": "normalized",
+    "stop_words": null,
+    "word_ngram_max": 2,
+    "word_max_features": 100000,
+    "use_char": true,
+    "char_max_features": 100000,
+    "use_stats": false
+  },
+  "rows": [
+    {
+      "name": "A. lowercase, слова 1-2",
+      "config": {
+        "preprocessing": "lowercase",
+        "stop_words": null,
+        "word_ngram_max": 2,
+        "word_max_features": 100000,
+        "use_char": false,
+        "char_max_features": 100000,
+        "use_stats": false
+      },
+      "n_features": 100000,
+      "seconds": 80.8,
+      "val": {
+        "accuracy": 0.9940068493150684,
+        "precision": 0.9935064935064936,
+        "recall": 0.9708121827411168,
+        "f1": 0.982028241335045,
+        "roc_auc": 0.9994144923596481,
+        "pr_auc": 0.9979041261543885,
+        "false_positive_rate": 0.0012873326467559218,
+        "false_negative_rate": 0.02918781725888325,
+        "confusion_matrix": {
+          "tn": 3879,
+          "fp": 5,
+          "fn": 23,
+          "tp": 765
+        },
+        "support": {
+          "legitimate": 3884,
+          "phishing": 788
+        }
+      }
+    },
+    {
+      "name": "B. нормализация, слова 1-2",
+      "config": {
+        "preprocessing": "normalized",
+        "stop_words": null,
+        "word_ngram_max": 2,
+        "word_max_features": 100000,
+        "use_char": false,
+        "char_max_features": 100000,
+        "use_stats": false
+      },
+      "n_features": 100000,
+      "seconds": 76.2,
+      "val": {
+        "accuracy": 0.9946489726027398,
+        "precision": 0.9935316946959897,
+        "recall": 0.9746192893401016,
+        "f1": 0.9839846252402307,
+        "roc_auc": 0.999334769221118,
+        "pr_auc": 0.9980653508173237,
+        "false_positive_rate": 0.0012873326467559218,
+        "false_negative_rate": 0.025380710659898477,
+        "confusion_matrix": {
+          "tn": 3879,
+          "fp": 5,
+          "fn": 20,
+          "tp": 768
+        },
+        "support": {
+          "legitimate": 3884,
+          "phishing": 788
+        }
+      }
+    },
+    {
+      "name": "C. B + удаление стоп-слов",
+      "config": {
+        "preprocessing": "normalized",
+        "stop_words": "english",
+        "word_ngram_max": 2,
+        "word_max_features": 100000,
+        "use_char": false,
+        "char_max_features": 100000,
+        "use_stats": false
+      },
+      "n_features": 100000,
+      "seconds": 58.8,
+      "val": {
+        "accuracy": 0.9931506849315068,
+        "precision": 0.9858611825192802,
+        "recall": 0.9733502538071066,
+        "f1": 0.979565772669221,
+        "roc_auc": 0.9994821263337289,
+        "pr_auc": 0.9980998643011623,
+        "false_positive_rate": 0.0028321318228630276,
+        "false_negative_rate": 0.0266497461928934,
+        "confusion_matrix": {
+          "tn": 3873,
+          "fp": 11,
+          "fn": 21,
+          "tp": 767
+        },
+        "support": {
+          "legitimate": 3884,
+          "phishing": 788
+        }
+      }
+    },
+    {
+      "name": "D. B + статистики сообщения",
+      "config": {
+        "preprocessing": "normalized",
+        "stop_words": null,
+        "word_ngram_max": 2,
+        "word_max_features": 100000,
+        "use_char": false,
+        "char_max_features": 100000,
+        "use_stats": true
+      },
+      "n_features": 100010,
+      "seconds": 62.2,
+      "val": {
+        "accuracy": 0.9950770547945206,
+        "precision": 0.9872611464968153,
+        "recall": 0.983502538071066,
+        "f1": 0.9853782581055308,
+        "roc_auc": 0.9995193740295996,
+        "pr_auc": 0.9981037290386596,
+        "false_positive_rate": 0.0025746652935118436,
+        "false_negative_rate": 0.01649746192893401,
+        "confusion_matrix": {
+          "tn": 3874,
+          "fp": 10,
+          "fn": 13,
+          "tp": 775
+        },
+        "support": {
+          "legitimate": 3884,
+          "phishing": 788
+        }
+      }
+    },
+    {
+      "name": "E. B + символьные n-граммы",
+      "config": {
+        "preprocessing": "normalized",
+        "stop_words": null,
+        "word_ngram_max": 2,
+        "word_max_features": 100000,
+        "use_char": true,
+        "char_max_features": 100000,
+        "use_stats": false
+      },
+      "n_features": 200000,
+      "seconds": 154.7,
+      "val": {
+        "accuracy": 0.9959332191780822,
+        "precision": 0.993581514762516,
+        "recall": 0.9822335025380711,
+        "f1": 0.9878749202297383,
+        "roc_auc": 0.9997281571669794,
+        "pr_auc": 0.9989606714938831,
+        "false_positive_rate": 0.0012873326467559218,
+        "false_negative_rate": 0.017766497461928935,
+        "confusion_matrix": {
+          "tn": 3879,
+          "fp": 5,
+          "fn": 14,
+          "tp": 774
+        },
+        "support": {
+          "legitimate": 3884,
+          "phishing": 788
+        }
+      }
+    },
+    {
+      "name": "F. B + символьные n-граммы + статистики",
+      "config": {
+        "preprocessing": "normalized",
+        "stop_words": null,
+        "word_ngram_max": 2,
+        "word_max_features": 100000,
+        "use_char": true,
+        "char_max_features": 100000,
+        "use_stats": true
+      },
+      "n_features": 200010,
+      "seconds": 166.2,
+      "val": {
+        "accuracy": 0.996361301369863,
+        "precision": 0.9935979513444302,
+        "recall": 0.9847715736040609,
+        "f1": 0.9891650732950924,
+        "roc_auc": 0.9997895831917485,
+        "pr_auc": 0.999095613418872,
+        "false_positive_rate": 0.0012873326467559218,
+        "false_negative_rate": 0.015228426395939087,
+        "confusion_matrix": {
+          "tn": 3879,
+          "fp": 5,
+          "fn": 12,
+          "tp": 776
+        },
+        "support": {
+          "legitimate": 3884,
+          "phishing": 788
+        }
+      }
+    }
+  ]
+}

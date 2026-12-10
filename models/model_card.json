@@ -1,0 +1,57 @@
+{
+  "name": "PhishGuard AI phishing classifier",
+  "model_version": "1.0.0",
+  "model_key": "linear_svm",
+  "algorithm": "Linear SVM (LinearSVC)",
+  "params": {
+    "C": 3.0
+  },
+  "feature_config": {
+    "preprocessing": "normalized",
+    "stop_words": null,
+    "word_ngram_max": 2,
+    "word_max_features": 100000,
+    "use_char": true,
+    "char_max_features": 100000,
+    "use_stats": false
+  },
+  "n_features": 200000,
+  "thresholds": {
+    "low": 0.10279961641099883,
+    "decision": 0.2702399325755347,
+    "high": 0.46157445237506006,
+    "target_recall_for_low": 0.995,
+    "target_precision_for_high": 0.995
+  },
+  "calibration": "sigmoid (Platt) on validation split, FrozenEstimator",
+  "trained_at": "2026-12-10T16:46:37+00:00",
+  "dataset": {
+    "sha256_12": "e10f4c142b65",
+    "train": 21798,
+    "val": 4672,
+    "test": 4673,
+    "languages": [
+      "en"
+    ]
+  },
+  "metrics_test": {
+    "accuracy": 0.995506098865825,
+    "precision": 0.9872935196950444,
+    "recall": 0.9860406091370558,
+    "f1": 0.9866666666666667,
+    "roc_auc": 0.9997367200412886,
+    "pr_auc": 0.9989392436069897,
+    "brier_score": 0.003282072885952582
+  },
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "cpu_count": 12,
+    "scikit_learn": "1.10.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
+  "artifact": "phishguard_model.joblib",
+  "artifact_sha256": "63fea96313e4c0287a659370478a159005a3a8fc38869d6e569d2a1a5dfa6153"
+}

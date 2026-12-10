@@ -1,0 +1,28 @@
+[22:09:46] train=21798 val=4672 test=4673
+[22:11:07] ablation A. lowercase, слова 1-2: F1=0.9820 PR-AUC=0.9979
+[22:12:23] ablation B. нормализация, слова 1-2: F1=0.9840 PR-AUC=0.9981
+[22:13:22] ablation C. B + удаление стоп-слов: F1=0.9796 PR-AUC=0.9981
+[22:14:24] ablation D. B + статистики сообщения: F1=0.9854 PR-AUC=0.9981
+[22:16:59] ablation E. B + символьные n-граммы: F1=0.9879 PR-AUC=0.9990
+[22:19:45] ablation F. B + символьные n-граммы + статистики: F1=0.9892 PR-AUC=0.9991
+[22:19:45] selected feature config: FeatureConfig(preprocessing='normalized', stop_words=None, word_ngram_max=2, word_max_features=100000, use_char=True, char_max_features=100000, use_stats=False)
+[22:25:02] CV fold 1/5 done
+[22:30:03] CV fold 2/5 done
+[22:33:22] CV fold 3/5 done
+[22:36:54] CV fold 4/5 done
+[22:41:28] CV fold 5/5 done
+[22:41:28] CV multinomial_nb: best {'alpha': 0.01} F1=0.9672±0.0064
+[22:41:28] CV complement_nb: best {'alpha': 0.01} F1=0.9672±0.0064
+[22:41:28] CV logistic_regression: best {'alpha': 0.0625} F1=0.9853±0.0046
+[22:41:28] CV linear_svm: best {'C': 3.0} F1=0.9879±0.0039
+[22:41:28] CV random_forest: best {'min_samples_leaf': 2} F1=0.9653±0.0049
+[22:41:28] fitting final feature pipeline on the full training split
+[22:43:47] multinomial_nb: val F1=0.9695 test F1=0.9653 fit=0.5s
+[22:43:53] complement_nb: val F1=0.9695 test F1=0.9653 fit=0.9s
+[22:44:01] logistic_regression: val F1=0.9879 test F1=0.9859 fit=5.6s
+[22:44:14] linear_svm: val F1=0.9904 test F1=0.9872 fit=10.3s
+[22:46:32] random_forest: val F1=0.9721 test F1=0.9707 fit=57.4s
+[22:46:32] final model (by validation F1): linear_svm
+[22:46:32] final test (calibrated, threshold 0.270): F1=0.9867 P=0.9873 R=0.9860
+[22:46:50] saved D:\Projects\phishguard-ai\models\phishguard_model.joblib (3.2 MB) and model card
+[22:46:50] model card digest bf77378e556c

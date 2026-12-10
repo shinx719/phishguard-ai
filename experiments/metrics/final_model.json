@@ -1,0 +1,320 @@
+{
+  "generated_at": "2026-12-10T16:46:37+00:00",
+  "dataset_sha256_12": "e10f4c142b65",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "cpu_count": 12,
+    "scikit_learn": "1.10.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
+  "model_key": "linear_svm",
+  "title": "Linear SVM (LinearSVC)",
+  "params": {
+    "C": 3.0
+  },
+  "selection_rule": "max validation F1 (tie-break: validation recall)",
+  "calibration": "sigmoid (Platt) on validation split, FrozenEstimator",
+  "thresholds": {
+    "low": 0.10279961641099883,
+    "decision": 0.2702399325755347,
+    "high": 0.46157445237506006,
+    "target_recall_for_low": 0.995,
+    "target_precision_for_high": 0.995
+  },
+  "val_calibrated": {
+    "accuracy": 0.9970034246575342,
+    "precision": 0.9898734177215189,
+    "recall": 0.9923857868020305,
+    "f1": 0.991128010139417,
+    "roc_auc": 0.9998359794444996,
+    "pr_auc": 0.9993352573998227,
+    "false_positive_rate": 0.0020597322348094747,
+    "false_negative_rate": 0.007614213197969543,
+    "confusion_matrix": {
+      "tn": 3876,
+      "fp": 8,
+      "fn": 6,
+      "tp": 782
+    },
+    "support": {
+      "legitimate": 3884,
+      "phishing": 788
+    },
+    "brier_score": 0.0023771228799759256
+  },
+  "test_calibrated": {
+    "accuracy": 0.995506098865825,
+    "precision": 0.9872935196950444,
+    "recall": 0.9860406091370558,
+    "f1": 0.9866666666666667,
+    "roc_auc": 0.9997367200412886,
+    "pr_auc": 0.9989392436069897,
+    "false_positive_rate": 0.002574002574002574,
+    "false_negative_rate": 0.013959390862944163,
+    "confusion_matrix": {
+      "tn": 3875,
+      "fp": 10,
+      "fn": 11,
+      "tp": 777
+    },
+    "support": {
+      "legitimate": 3885,
+      "phishing": 788
+    },
+    "brier_score": 0.003282072885952582
+  },
+  "test_uncalibrated_brier": null,
+  "test_risk_distribution": {
+    "low": {
+      "legitimate": 3858,
+      "phishing": 5
+    },
+    "medium": {
+      "legitimate": 19,
+      "phishing": 8
+    },
+    "high": {
+      "legitimate": 8,
+      "phishing": 775
+    }
+  },
+  "test_by_source": {
+    "enron_ham": {
+      "n": 2184,
+      "phishing": 0,
+      "legitimate": 2184,
+      "recall": null,
+      "false_positive_rate": 0.0013736263736263737
+    },
+    "nazario": {
+      "n": 236,
+      "phishing": 236,
+      "legitimate": 0,
+      "recall": 0.9830508474576272,
+      "false_positive_rate": null
+    },
+    "nazario_5_legit": {
+      "n": 214,
+      "phishing": 0,
+      "legitimate": 214,
+      "recall": null,
+      "false_positive_rate": 0.004672897196261682
+    },
+    "nigerian_5_legit": {
+      "n": 248,
+      "phishing": 0,
+      "legitimate": 248,
+      "recall": null,
+      "false_positive_rate": 0.004032258064516129
+    },
+    "nigerian_fraud": {
+      "n": 483,
+      "phishing": 483,
+      "legitimate": 0,
+      "recall": 0.9917184265010351,
+      "false_positive_rate": null
+    },
+    "sms_smishing": {
+      "n": 791,
+      "phishing": 69,
+      "legitimate": 722,
+      "recall": 0.9565217391304348,
+      "false_positive_rate": 0.0013850415512465374
+    },
+    "spamassassin_ham": {
+      "n": 517,
+      "phishing": 0,
+      "legitimate": 517,
+      "recall": null,
+      "false_positive_rate": 0.007736943907156673
+    }
+  },
+  "test_by_channel": {
+    "email": {
+      "n": 3882,
+      "phishing": 719,
+      "legitimate": 3163,
+      "recall": 0.9888734353268428,
+      "false_positive_rate": 0.00284539993676889
+    },
+    "sms": {
+      "n": 791,
+      "phishing": 69,
+      "legitimate": 722,
+      "recall": 0.9565217391304348,
+      "false_positive_rate": 0.0013850415512465374
+    }
+  },
+  "end_to_end_ms_per_message": 17.75,
+  "feature_extraction_fit_seconds": 86.7,
+  "n_features": 200000,
+  "global_top_features": {
+    "phishing": [
+      [
+        "call [число]",
+        1.907559677522714
+      ],
+      [
+        "your",
+        1.0038133050951819
+      ],
+      [
+        "de",
+        0.9724717782291292
+      ],
+      [
+        "usaa",
+        0.9227502232592072
+      ],
+      [
+        "now [число]",
+        0.8380955873758094
+      ],
+      [
+        "stop to",
+        0.8104711133024189
+      ],
+      [
+        "[e-mail]",
+        0.7533915808703553
+      ],
+      [
+        "view",
+        0.7010146884426959
+      ],
+      [
+        "[число] now",
+        0.684892638804197
+      ],
+      [
+        "utf [число]",
+        0.6572764564390798
+      ],
+      [
+        "utf",
+        0.6554484805103364
+      ],
+      [
+        "account",
+        0.6474007416991031
+      ],
+      [
+        "txt",
+        0.6244183764692832
+      ],
+      [
+        "call let",
+        0.622699609655356
+      ],
+      [
+        "app",
+        0.6223921426973501
+      ],
+      [
+        "covid [число]",
+        0.617829028587061
+      ],
+      [
+        "covid",
+        0.617829028587061
+      ],
+      [
+        "claim",
+        0.6118127782880086
+      ],
+      [
+        "paypal",
+        0.6103328179402349
+      ],
+      [
+        "kindly",
+        0.5998174144677478
+      ]
+    ],
+    "legitimate": [
+      [
+        "iiu",
+        -1.0663572380060158
+      ],
+      [
+        "at",
+        -0.7636666267462606
+      ],
+      [
+        "[число] has",
+        -0.7619204070248271
+      ],
+      [
+        "enron",
+        -0.7456454679747221
+      ],
+      [
+        "list",
+        -0.7217540190658046
+      ],
+      [
+        "com",
+        -0.7212228872436827
+      ],
+      [
+        "at [число]",
+        -0.6569318322333931
+      ],
+      [
+        "to unsubscribe",
+        -0.6465212888929943
+      ],
+      [
+        "call me",
+        -0.6383347813147408
+      ],
+      [
+        "url",
+        -0.6315230398179992
+      ],
+      [
+        "url [ссылка]",
+        -0.6014686460731254
+      ],
+      [
+        "[ссылка] date",
+        -0.5800412470021767
+      ],
+      [
+        "harvest",
+        -0.5031851611424955
+      ],
+      [
+        "mail addresses",
+        -0.4920226913179099
+      ],
+      [
+        "[число] [число]",
+        -0.4786230696417407
+      ],
+      [
+        "add to",
+        -0.472310700706859
+      ],
+      [
+        "your message",
+        -0.47216358699060235
+      ],
+      [
+        "to list",
+        -0.4635749710003484
+      ],
+      [
+        "the",
+        -0.4571600981390791
+      ],
+      [
+        "date",
+        -0.4549302611165646
+      ]
+    ]
+  }
+}

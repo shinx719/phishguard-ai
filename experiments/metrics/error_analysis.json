@@ -1,0 +1,143 @@
+{
+  "generated_at": "2026-12-10T16:46:37+00:00",
+  "dataset_sha256_12": "e10f4c142b65",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "cpu_count": 12,
+    "scikit_learn": "1.10.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
+  "false_positives": [
+    {
+      "id": 9875,
+      "source": "spamassassin_ham",
+      "probability": 0.9084,
+      "snippet": "[ilug] rh numtoken and numtoken com numtoken c numtoken c i upgraded from rh numtoken to rh numtoken over the weekend and now the network card has died, when i …"
+    },
+    {
+      "id": 20547,
+      "source": "enron_ham",
+      "probability": 0.8703,
+      "snippet": "cash numtoken / numtoken please keep confidential"
+    },
+    {
+      "id": 10290,
+      "source": "spamassassin_ham",
+      "probability": 0.7486,
+      "snippet": "numtoken iiu admin request(s) waiting the emailtoken mailing list has numtoken request(s) waiting for your consideration at: urltoken please attend to this at y…"
+    },
+    {
+      "id": 18102,
+      "source": "enron_ham",
+      "probability": 0.7057,
+      "snippet": "travel announcement enron global travel management ( a division of global strategic sourcing ) is pleased to announce that american express corporate cardholder…"
+    },
+    {
+      "id": 5805,
+      "source": "nazario_5_legit",
+      "probability": 0.6744,
+      "snippet": "sandisk numtoken gb titanium currencytoken numtoken . numtoken gb numtoken x sd currencytoken numtoken . numtoken gb microsd currencytoken numtoken to view this…"
+    },
+    {
+      "id": 10283,
+      "source": "spamassassin_ham",
+      "probability": 0.5386,
+      "snippet": "numtoken iiu admin request(s) waiting the emailtoken mailing list has numtoken request(s) waiting for your consideration at: urltoken please attend to this at y…"
+    },
+    {
+      "id": 6504,
+      "source": "nigerian_5_legit",
+      "probability": 0.5313,
+      "snippet": "contact info jim, on friday numtoken - numtoken , rocky emery left ubs painewebber. we wanted to advise you of the change and provide you with new contact infor…"
+    },
+    {
+      "id": 25015,
+      "source": "enron_ham",
+      "probability": 0.5097,
+      "snippet": "payroll distribution notice a delay has been experienced in the receipt of payroll direct deposit advices for today ' s payday . your payroll direct deposit adv…"
+    },
+    {
+      "id": 9210,
+      "source": "spamassassin_ham",
+      "probability": 0.3813,
+      "snippet": "laura bush's numtoken letter url: urltoken date: not supplied a new addition to the parodical genre of numtoken (\"nigerian money laundry scam\") letters from mem…"
+    },
+    {
+      "id": 30374,
+      "source": "sms_smishing",
+      "probability": 0.3491,
+      "snippet": "i accidentally deleted the message. resend please."
+    }
+  ],
+  "false_negatives": [
+    {
+      "id": 4535,
+      "source": "nigerian_fraud",
+      "probability": 0.0033,
+      "snippet": "low relative humidity. the cream of the crop for numtoken - get in early! dsdi is set to rock your portfolio! dsi direct sales, inc. symbol: dsdi price: currenc…"
+    },
+    {
+      "id": 4108,
+      "source": "nigerian_fraud",
+      "probability": 0.0139,
+      "snippet": "re: vdiagra hi, vdiagra for less urltoken struggle going on-apparently they are securing the bound man to the indeed! a complete corruption of history."
+    },
+    {
+      "id": 991,
+      "source": "nazario",
+      "probability": 0.0374,
+      "snippet": "shipment confirmation - thank you so much, member! thank you so much, member! you now have access to ( numtoken ) shipment of samples, completely on the house! …"
+    },
+    {
+      "id": 30296,
+      "source": "sms_smishing",
+      "probability": 0.0406,
+      "snippet": "rate revsng soon.xperience beachside living.supertch holiday village.xpandabl villas at yamuna xprswaysize numtoken / numtoken sf@ numtoken lac onwrdscall: numt…"
+    },
+    {
+      "id": 2335,
+      "source": "nigerian_fraud",
+      "probability": 0.0888,
+      "snippet": "business proposal dear friend, we offer you e-mail addresses databases for advertisementmailing; we sell databases, carry out mailing and also offer hostingfor …"
+    },
+    {
+      "id": 4016,
+      "source": "nigerian_fraud",
+      "probability": 0.1039,
+      "snippet": "flight dear sir/mdm. good'day and how are you? i'm dr raymond dennis the ceo budget trip international. could you please check through these group requests and …"
+    },
+    {
+      "id": 30223,
+      "source": "sms_smishing",
+      "probability": 0.1172,
+      "snippet": "emailtoken (bank of granite issues strong-buy) explosive pick for our members *****up over numtoken % *********** nasdaq symbol cdgt that is a currencytoken num…"
+    },
+    {
+      "id": 659,
+      "source": "nazario",
+      "probability": 0.12,
+      "snippet": "noted:- subscribed alert [enable images to view secured mail] the information contained in this transmission contains privileged and confidential information. i…"
+    },
+    {
+      "id": 50,
+      "source": "nazario",
+      "probability": 0.2531,
+      "snippet": "important notification <area shape=\"rect\" coords=\" numtoken \" alt=\""
+    },
+    {
+      "id": 1348,
+      "source": "nazario",
+      "probability": 0.2538,
+      "snippet": "=?utf- numtoken ?b? numtoken cqqw numtoken hem numtoken u numtoken cr numtoken ki numtoken kr numtoken km numtoken oz numtoken oi numtoken oof numtoken acx numt…"
+    },
+    {
+      "id": 29401,
+      "source": "sms_smishing",
+      "probability": 0.2636,
+      "snippet": "p just made your holidays more fun. buy any hp pavilion notebook & get a kodak camera. shoot it. share it. t&c apply. hp world: woc rd numtoken / numtoken"
+    }
+  ]
+}

@@ -42,12 +42,14 @@ export function RiskScale({ probability, thresholds }: { probability: number; th
           aria-hidden
         />
       </div>
-      <figcaption className="mt-2 flex justify-between text-xs text-muted">
-        <span>0%</span>
-        <span>
+      <figcaption className="mt-2 text-xs text-muted">
+        <div className="flex justify-between" aria-hidden>
+          <span>0%</span>
+          <span>100%</span>
+        </div>
+        <p className="mt-1 text-center">
           Зоны риска: низкий &lt; {percent(thresholds.low)} ≤ средний &lt; {percent(thresholds.high)} ≤ высокий
-        </span>
-        <span>100%</span>
+        </p>
       </figcaption>
     </figure>
   )

@@ -1,0 +1,290 @@
+{
+  "generated_at": "2026-12-10T16:46:37+00:00",
+  "dataset_sha256_12": "e10f4c142b65",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "cpu_count": 12,
+    "scikit_learn": "1.10.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
+  "feature_config": {
+    "preprocessing": "normalized",
+    "stop_words": null,
+    "word_ngram_max": 2,
+    "word_max_features": 100000,
+    "use_char": true,
+    "char_max_features": 100000,
+    "use_stats": false
+  },
+  "models": {
+    "multinomial_nb": {
+      "title": "Multinomial Naive Bayes",
+      "params": {
+        "alpha": 0.01
+      },
+      "cv": {
+        "f1_mean": 0.9671684582437127,
+        "f1_std": 0.006358093342176667,
+        "pr_auc_mean": 0.9931349112483681
+      },
+      "val": {
+        "accuracy": 0.9897260273972602,
+        "precision": 0.9707379134860051,
+        "recall": 0.9682741116751269,
+        "f1": 0.9695044472681067,
+        "roc_auc": 0.9976589496411151,
+        "pr_auc": 0.9932879445518048,
+        "false_positive_rate": 0.00592173017507724,
+        "false_negative_rate": 0.031725888324873094,
+        "confusion_matrix": {
+          "tn": 3861,
+          "fp": 23,
+          "fn": 25,
+          "tp": 763
+        },
+        "support": {
+          "legitimate": 3884,
+          "phishing": 788
+        }
+      },
+      "test": {
+        "accuracy": 0.9882302589343035,
+        "precision": 0.9598494353826851,
+        "recall": 0.9708121827411168,
+        "f1": 0.9652996845425867,
+        "roc_auc": 0.9972927241962776,
+        "pr_auc": 0.9929338353277419,
+        "false_positive_rate": 0.008236808236808236,
+        "false_negative_rate": 0.02918781725888325,
+        "confusion_matrix": {
+          "tn": 3853,
+          "fp": 32,
+          "fn": 23,
+          "tp": 765
+        },
+        "support": {
+          "legitimate": 3885,
+          "phishing": 788
+        }
+      },
+      "classifier_train_seconds": 0.45,
+      "predict_ms_per_message": 19.88
+    },
+    "complement_nb": {
+      "title": "Complement Naive Bayes",
+      "params": {
+        "alpha": 0.01
+      },
+      "cv": {
+        "f1_mean": 0.9671684582437127,
+        "f1_std": 0.006358093342176667,
+        "pr_auc_mean": 0.993135486377103
+      },
+      "val": {
+        "accuracy": 0.9897260273972602,
+        "precision": 0.9707379134860051,
+        "recall": 0.9682741116751269,
+        "f1": 0.9695044472681067,
+        "roc_auc": 0.9976589496411151,
+        "pr_auc": 0.9932879445518048,
+        "false_positive_rate": 0.00592173017507724,
+        "false_negative_rate": 0.031725888324873094,
+        "confusion_matrix": {
+          "tn": 3861,
+          "fp": 23,
+          "fn": 25,
+          "tp": 763
+        },
+        "support": {
+          "legitimate": 3884,
+          "phishing": 788
+        }
+      },
+      "test": {
+        "accuracy": 0.9882302589343035,
+        "precision": 0.9598494353826851,
+        "recall": 0.9708121827411168,
+        "f1": 0.9652996845425867,
+        "roc_auc": 0.9972927241962776,
+        "pr_auc": 0.9929338353277419,
+        "false_positive_rate": 0.008236808236808236,
+        "false_negative_rate": 0.02918781725888325,
+        "confusion_matrix": {
+          "tn": 3853,
+          "fp": 32,
+          "fn": 23,
+          "tp": 765
+        },
+        "support": {
+          "legitimate": 3885,
+          "phishing": 788
+        }
+      },
+      "classifier_train_seconds": 0.86,
+      "predict_ms_per_message": 20.92
+    },
+    "logistic_regression": {
+      "title": "Logistic Regression",
+      "params": {
+        "alpha": 0.0625
+      },
+      "cv": {
+        "f1_mean": 0.9852680675672423,
+        "f1_std": 0.00455116072170233,
+        "pr_auc_mean": 0.9980816370531104
+      },
+      "val": {
+        "accuracy": 0.9959332191780822,
+        "precision": 0.993581514762516,
+        "recall": 0.9822335025380711,
+        "f1": 0.9878749202297383,
+        "roc_auc": 0.9997281571669794,
+        "pr_auc": 0.9989606714938831,
+        "false_positive_rate": 0.0012873326467559218,
+        "false_negative_rate": 0.017766497461928935,
+        "confusion_matrix": {
+          "tn": 3879,
+          "fp": 5,
+          "fn": 14,
+          "tp": 774
+        },
+        "support": {
+          "legitimate": 3884,
+          "phishing": 788
+        }
+      },
+      "test": {
+        "accuracy": 0.9952921035737213,
+        "precision": 0.9935567010309279,
+        "recall": 0.9784263959390863,
+        "f1": 0.9859335038363172,
+        "roc_auc": 0.9994832395847625,
+        "pr_auc": 0.9983658841147459,
+        "false_positive_rate": 0.001287001287001287,
+        "false_negative_rate": 0.021573604060913704,
+        "confusion_matrix": {
+          "tn": 3880,
+          "fp": 5,
+          "fn": 17,
+          "tp": 771
+        },
+        "support": {
+          "legitimate": 3885,
+          "phishing": 788
+        }
+      },
+      "classifier_train_seconds": 5.58,
+      "predict_ms_per_message": 13.15
+    },
+    "linear_svm": {
+      "title": "Linear SVM (LinearSVC)",
+      "params": {
+        "C": 3.0
+      },
+      "cv": {
+        "f1_mean": 0.9879439103394316,
+        "f1_std": 0.003877635968935251,
+        "pr_auc_mean": 0.9985850367042767
+      },
+      "val": {
+        "accuracy": 0.9967893835616438,
+        "precision": 0.9974259974259975,
+        "recall": 0.983502538071066,
+        "f1": 0.9904153354632588,
+        "roc_auc": 0.9998359794444996,
+        "pr_auc": 0.9993352573998227,
+        "false_positive_rate": 0.0005149330587023687,
+        "false_negative_rate": 0.01649746192893401,
+        "confusion_matrix": {
+          "tn": 3882,
+          "fp": 2,
+          "fn": 13,
+          "tp": 775
+        },
+        "support": {
+          "legitimate": 3884,
+          "phishing": 788
+        }
+      },
+      "test": {
+        "accuracy": 0.9957200941579285,
+        "precision": 0.9961240310077519,
+        "recall": 0.9784263959390863,
+        "f1": 0.9871959026888605,
+        "roc_auc": 0.9997367200412886,
+        "pr_auc": 0.9989392436069897,
+        "false_positive_rate": 0.0007722007722007722,
+        "false_negative_rate": 0.021573604060913704,
+        "confusion_matrix": {
+          "tn": 3882,
+          "fp": 3,
+          "fn": 17,
+          "tp": 771
+        },
+        "support": {
+          "legitimate": 3885,
+          "phishing": 788
+        }
+      },
+      "classifier_train_seconds": 10.28,
+      "predict_ms_per_message": 11.18
+    },
+    "random_forest": {
+      "title": "Random Forest",
+      "params": {
+        "min_samples_leaf": 2
+      },
+      "cv": {
+        "f1_mean": 0.965297670133249,
+        "f1_std": 0.004924042494670839,
+        "pr_auc_mean": 0.997289620025863
+      },
+      "val": {
+        "accuracy": 0.9907962328767124,
+        "precision": 0.996005326231691,
+        "recall": 0.949238578680203,
+        "f1": 0.9720597790773229,
+        "roc_auc": 0.9995428988901494,
+        "pr_auc": 0.9979217100809362,
+        "false_positive_rate": 0.000772399588053553,
+        "false_negative_rate": 0.050761421319796954,
+        "confusion_matrix": {
+          "tn": 3881,
+          "fp": 3,
+          "fn": 40,
+          "tp": 748
+        },
+        "support": {
+          "legitimate": 3884,
+          "phishing": 788
+        }
+      },
+      "test": {
+        "accuracy": 0.9903702118553391,
+        "precision": 0.9959946595460614,
+        "recall": 0.9467005076142132,
+        "f1": 0.970722186076773,
+        "roc_auc": 0.9985385675741006,
+        "pr_auc": 0.9962545068146543,
+        "false_positive_rate": 0.0007722007722007722,
+        "false_negative_rate": 0.0532994923857868,
+        "confusion_matrix": {
+          "tn": 3882,
+          "fp": 3,
+          "fn": 42,
+          "tp": 746
+        },
+        "support": {
+          "legitimate": 3885,
+          "phishing": 788
+        }
+      },
+      "classifier_train_seconds": 57.36,
+      "predict_ms_per_message": 203.44
+    }
+  },
+  "final_model": "linear_svm"
+}
