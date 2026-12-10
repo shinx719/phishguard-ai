@@ -5,7 +5,7 @@ import { api, type HistoryQuery } from '../api/client'
 import type { AppSettings, RiskLevel, Verdict } from '../api/types'
 import { RiskBadge } from '../components/RiskBadge'
 import { Button, EmptyState, ErrorState, Loading, PageHeader, Panel } from '../components/ui'
-import { VERDICT_LABEL, dateTime, integer, percent } from '../lib/format'
+import { VERDICT_LABEL, dateTime, integer, formatProbability } from '../lib/format'
 import { useAsync } from '../lib/useAsync'
 
 const PAGE_SIZE = 15
@@ -63,7 +63,7 @@ export function HistoryPage() {
       <PageHeader title="История проверок">
         По умолчанию хранится только результат анализа, без текста сообщения.
       </PageHeader>
-      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
         <Panel>
           <form
             className="mb-4 flex flex-wrap gap-2"
@@ -129,7 +129,7 @@ export function HistoryPage() {
                       <td className="whitespace-nowrap py-2.5 pr-3 text-muted">{dateTime(item.created_at)}</td>
                       <td className="py-2.5 pr-3 font-medium">{VERDICT_LABEL[item.verdict]}</td>
                       <td className="py-2.5 pr-3"><RiskBadge level={item.risk_level} /></td>
-                      <td className="py-2.5 pr-3 text-right">{percent(item.phishing_probability)}</td>
+                      <td className="py-2.5 pr-3 text-right">{formatProbability(item.phishing_probability)}</td>
                       <td className="max-w-xs py-2.5 pr-3">
                         <span className="line-clamp-1">
                           {item.preview ?? <span className="text-muted">текст не сохранён, {integer(item.message_length)} симв.</span>}

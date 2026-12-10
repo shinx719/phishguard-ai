@@ -52,7 +52,7 @@ export function StatisticsPage() {
           >
             <DailyChart data={data.daily} />
           </Panel>
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <Panel title="Уровни риска">
               <RiskBars counts={data.by_risk_level} />
             </Panel>

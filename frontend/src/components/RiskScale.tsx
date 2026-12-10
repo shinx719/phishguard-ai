@@ -1,5 +1,5 @@
 import type { Thresholds } from '../api/types'
-import { percent } from '../lib/format'
+import { percent, formatProbability } from '../lib/format'
 
 /**
  * Probability scale with the model's real risk zones (thresholds chosen on the
@@ -19,7 +19,7 @@ export function RiskScale({ probability, thresholds }: { probability: number; th
           className="absolute top-0 -translate-x-1/2 whitespace-nowrap text-sm font-semibold"
           style={{ left: `clamp(2.5rem, ${position}%, calc(100% - 2.5rem))` }}
         >
-          {percent(probability)}
+          {formatProbability(probability)}
         </div>
         <div className="flex h-2.5 gap-0.5 overflow-hidden rounded-full" aria-hidden>
           {zones.map((zone) => (

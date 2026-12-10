@@ -36,6 +36,9 @@ const dateTimeFormat = new Intl.DateTimeFormat('ru-RU', {
 })
 
 export const percent = (value: number) => percentFormat.format(value)
+/** Model probability: never shown as a certain 0 % or 100 % after rounding. */
+export const formatProbability = (value: number) =>
+  value >= 0.999 ? `> ${percent(0.999)}` : value < 0.001 ? `< ${percent(0.001)}` : percent(value)
 export const integer = (value: number) => numberFormat.format(value)
 export const decimal = (value: number, digits = 3) =>
   value.toLocaleString('ru-RU', { minimumFractionDigits: digits, maximumFractionDigits: digits })

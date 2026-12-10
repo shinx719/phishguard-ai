@@ -186,7 +186,7 @@ export function AnalysisResultView({ result }: { result: AnalysisResponse }) {
         )}
       </section>
 
-      <div className="grid gap-6 xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
         <section>
           <h3 className="mb-1 flex items-center gap-2 font-semibold">
             <Brain className="size-4 text-signal" aria-hidden />

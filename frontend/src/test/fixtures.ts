@@ -9,7 +9,7 @@ export const SAMPLE: AnalysisResponse = {
   risk_level: 'high',
   thresholds: { low: 0.1, decision: 0.4, high: 0.8 },
   explanation: {
-    summary: 'Модель классифицирует сообщение как фишинговым.',
+    summary: 'Модель классифицирует сообщение как фишинговое.',
     model_factors_phishing: [
       { feature: 'word:verify', label: 'verify', block: 'word', contribution: 1.2, spans: [{ start: 0, end: 6 }] },
     ],

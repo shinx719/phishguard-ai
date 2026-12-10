@@ -7,7 +7,7 @@ import { RiskBadge } from '../components/RiskBadge'
 import { Button, EmptyState, ErrorState, PageHeader, Panel } from '../components/ui'
 import { DEMO_MESSAGES } from '../data/demoMessages'
 import { downloadCsv, toCsv } from '../lib/csv'
-import { VERDICT_LABEL, integer, percent } from '../lib/format'
+import { VERDICT_LABEL, integer, formatProbability } from '../lib/format'
 
 export const MAX_CHARS = 10_000
 
@@ -208,7 +208,7 @@ function BatchResults({ result }: { result: BatchResponse }) {
                   {item.error ? <span className="text-high">{item.error}</span> : item.risk_level && <RiskBadge level={item.risk_level} />}
                 </td>
                 <td className="px-3 py-2 text-right">
-                  {item.phishing_probability !== null ? percent(item.phishing_probability) : '—'}
+                  {item.phishing_probability !== null ? formatProbability(item.phishing_probability) : '—'}
                 </td>
               </tr>
             ))}
@@ -245,7 +245,7 @@ export function AnalyzePage() {
       <PageHeader title="Анализ сообщения">
         Модель оценит вероятность фишинга и покажет, какие слова и признаки повлияли на решение.
       </PageHeader>
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <Panel>
           <div role="tablist" className="mb-4 inline-flex gap-1 rounded-lg bg-sunken p-1">
             {tab('single', 'Одно сообщение')}
@@ -271,7 +271,7 @@ export function AnalyzePage() {
           {error && <ErrorState error={error} />}
           {!error && mode === 'single' && (result ? <AnalysisResultView result={result} /> : (
             <EmptyState title="Здесь появится результат">
-              Вставьте текст или выберите пример слева и нажмите «Проверить сообщение».
+              Вставьте текст или выберите пример и нажмите «Проверить сообщение».
             </EmptyState>
           ))}
           {!error && mode === 'batch' && (batch ? <BatchResults result={batch} /> : (

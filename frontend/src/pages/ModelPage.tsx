@@ -43,26 +43,28 @@ function ConfusionMatrix({ m }: { m: BinaryMetrics }) {
 
 function GroupTable({ groups }: { groups: Record<string, GroupMetric> }) {
   return (
-    <table className="w-full text-sm">
-      <thead className="text-left text-xs text-muted">
-        <tr className="border-b border-line">
-          <th className="py-2 pr-3 font-medium">Источник</th>
-          <th className="py-2 pr-3 text-right font-medium">Сообщений</th>
-          <th className="py-2 pr-3 text-right font-medium">Полнота</th>
-          <th className="py-2 text-right font-medium">Ложные срабатывания</th>
-        </tr>
-      </thead>
-      <tbody>
-        {Object.entries(groups).map(([key, g]) => (
-          <tr key={key} className="border-b border-line last:border-0">
-            <td className="py-2 pr-3">{SOURCE_NAMES[key] ?? key}</td>
-            <td className="py-2 pr-3 text-right">{integer(g.n)}</td>
-            <td className="py-2 pr-3 text-right">{g.recall !== null ? percent(g.recall) : '—'}</td>
-            <td className="py-2 text-right">{g.false_positive_rate !== null ? percent(g.false_positive_rate) : '—'}</td>
+    <div className="overflow-x-auto">
+      <table className="w-full text-sm">
+        <thead className="text-left text-xs text-muted">
+          <tr className="border-b border-line">
+            <th className="py-2 pr-3 font-medium">Источник</th>
+            <th className="py-2 pr-3 text-right font-medium">Сообщений</th>
+            <th className="py-2 pr-3 text-right font-medium">Полнота</th>
+            <th className="py-2 text-right font-medium">Ложные срабатывания</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {Object.entries(groups).map(([key, g]) => (
+            <tr key={key} className="border-b border-line last:border-0">
+              <td className="py-2 pr-3">{SOURCE_NAMES[key] ?? key}</td>
+              <td className="py-2 pr-3 text-right">{integer(g.n)}</td>
+              <td className="py-2 pr-3 text-right">{g.recall !== null ? percent(g.recall) : '—'}</td>
+              <td className="py-2 text-right">{g.false_positive_rate !== null ? percent(g.false_positive_rate) : '—'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   )
 }
 
@@ -95,19 +97,20 @@ export function ModelPage() {
             <Stat label="F1 (тест)" value={decimal(test.f1)} />
             <Stat label="Precision" value={decimal(test.precision)} />
             <Stat label="Recall" value={decimal(test.recall)} />
-            <Stat label="ROC-AUC" value={decimal(test.roc_auc)} />
-            <Stat label="PR-AUC" value={decimal(test.pr_auc)} />
+            <Stat label="ROC-AUC" value={decimal(test.roc_auc, 4)} />
+            <Stat label="PR-AUC" value={decimal(test.pr_auc, 4)} />
             <Stat label="Время на сообщение" value={`${decimal(final.end_to_end_ms_per_message, 1)} мс`} />
           </dl>
           <p className="mt-4 text-sm text-muted">
             Обучающая выборка: {integer(card.dataset.train)} сообщений, валидационная —{' '}
             {integer(card.dataset.val)}, тестовая — {integer(card.dataset.test)}. Порог классификации{' '}
             {percent(card.thresholds.decision)}; зоны риска: низкий &lt; {percent(card.thresholds.low)}, высокий ≥{' '}
-            {percent(card.thresholds.high)}. Правило выбора: {final.selection_rule}.
+            {percent(card.thresholds.high)}. Итоговая модель выбрана по максимальному F1 на валидационной выборке
+            (при равенстве — по полноте); тестовая выборка в выборе не участвовала.
           </p>
         </Panel>
 
-        <div className="grid gap-6 xl:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
           <Panel title="Матрица ошибок" description="Итоговая модель на тестовой выборке, после калибровки.">
             <ConfusionMatrix m={test} />
           </Panel>
@@ -160,7 +163,7 @@ export function ModelPage() {
                     <td className="py-2 pr-3 text-right">{decimal(m.cv.f1_mean)} ± {decimal(m.cv.f1_std)}</td>
                     <td className="py-2 pr-3 text-right">{decimal(m.val.f1)}</td>
                     <td className="py-2 pr-3 text-right">{decimal(m.test.f1)}</td>
-                    <td className="py-2 pr-3 text-right">{decimal(m.test.roc_auc)}</td>
+                    <td className="py-2 pr-3 text-right">{decimal(m.test.roc_auc, 4)}</td>
                     <td className="py-2 pr-3 text-right">{decimal(m.classifier_train_seconds, 1)}</td>
                     <td className="py-2 text-right">{decimal(m.predict_ms_per_message, 1)}</td>
                   </tr>
@@ -170,7 +173,7 @@ export function ModelPage() {
           </div>
         </Panel>
 
-        <div className="grid gap-6 xl:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
           <Panel title="Качество по источникам данных" description="Тестовая выборка: полнота для фишинговых источников, доля ложных срабатываний — для легитимных.">
             <GroupTable groups={final.test_by_source} />
           </Panel>
@@ -186,7 +189,7 @@ export function ModelPage() {
           </Panel>
         </div>
 
-        <div className="grid gap-6 xl:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
           <Panel title="Источники данных">
             <ul className="space-y-2 text-sm">
               {Object.entries(card.dataset_statistics?.by_source_label ?? {}).map(([key, labels]) => (

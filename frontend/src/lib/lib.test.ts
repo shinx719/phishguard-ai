@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { csvCell, toCsv } from './csv'
+import { formatProbability } from './format'
 import { segment } from './highlight'
 
 describe('segment', () => {
@@ -27,5 +28,13 @@ describe('csv', () => {
     expect(csvCell('=HYPERLINK("x")')).toBe(`"'=HYPERLINK(""x"")"`)
     expect(csvCell(null)).toBe('""')
     expect(toCsv(['a'], [[1]])).toBe('"a"\r\n"1"')
+  })
+})
+
+describe('formatProbability', () => {
+  it('never rounds a model probability to a certain 0 % or 100 %', () => {
+    expect(formatProbability(0.9999)).toMatch(/^> 99,9/)
+    expect(formatProbability(0.0001)).toMatch(/^< 0,1/)
+    expect(formatProbability(0.5)).toMatch(/^50,0/)
   })
 })

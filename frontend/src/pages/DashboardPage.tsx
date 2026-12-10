@@ -4,7 +4,7 @@ import { api } from '../api/client'
 import { RiskBars } from '../components/RiskBars'
 import { RiskBadge } from '../components/RiskBadge'
 import { EmptyState, ErrorState, Loading, Panel, Stat } from '../components/ui'
-import { VERDICT_LABEL, dateTime, decimal, integer, percent } from '../lib/format'
+import { VERDICT_LABEL, dateTime, decimal, integer, percent, formatProbability } from '../lib/format'
 import { useAsync } from '../lib/useAsync'
 
 export function DashboardPage() {
@@ -15,7 +15,7 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <section className="grid gap-6 rounded-xl border border-line bg-surface p-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+      <section className="grid grid-cols-1 gap-6 rounded-xl border border-line bg-surface p-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
         <div className="max-w-2xl">
           <h1 className="text-3xl font-semibold tracking-tight">Проверьте сообщение до того, как ответить на него</h1>
           <p className="mt-3 text-muted">
@@ -30,12 +30,12 @@ export function DashboardPage() {
         </Link>
       </section>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <Panel title="Проверки за всё время" className="lg:col-span-2">
           {stats.error && <ErrorState error={stats.error} onRetry={stats.reload} />}
           {stats.loading && !stats.data && <Loading />}
           {stats.data && (
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               <dl className="grid grid-cols-2 gap-5">
                 <Stat label="Всего" value={integer(stats.data.total)} />
                 <Stat label="Фишинг" value={integer(stats.data.phishing)}
@@ -83,7 +83,7 @@ export function DashboardPage() {
                   <span className="w-40 text-muted">{dateTime(item.created_at)}</span>
                   <span className="w-28 font-medium">{VERDICT_LABEL[item.verdict]}</span>
                   <RiskBadge level={item.risk_level} />
-                  <span className="text-muted">{percent(item.phishing_probability)}</span>
+                  <span className="text-muted">{formatProbability(item.phishing_probability)}</span>
                 </Link>
               </li>
             ))}

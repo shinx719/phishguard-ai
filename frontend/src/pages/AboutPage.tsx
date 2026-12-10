@@ -15,7 +15,7 @@ export function AboutPage() {
         PhishGuard AI — курсовая работа на тему «Разработка системы выявления фишинговых
         сообщений с использованием методов искусственного интеллекта».
       </PageHeader>
-      <div className="grid gap-6 xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
         <Panel title="Как работает анализ">
           <ol className="space-y-3 text-sm">
             {STEPS.map(([title, text], index) => (
