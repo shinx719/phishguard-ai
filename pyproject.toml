@@ -1,6 +1,6 @@
 [project]
 name = "phishguard-ai"
-version = "0.1.0"
+version = "1.0.0"
 description = "PhishGuard AI: phishing message detection with NLP and machine learning (coursework)"
 readme = "README.md"
 license = "MIT"
@@ -18,14 +18,12 @@ dependencies = [
     "joblib>=1.4",
 ]
 
-[project.optional-dependencies]
+[dependency-groups]
+# Training/data scripts only; not installed in the Docker image (--no-default-groups).
 train = [
     "matplotlib>=3.9",
-    "seaborn>=0.13",
     "requests>=2.32",
 ]
-
-[dependency-groups]
 dev = [
     "pytest>=8.3",
     "ruff>=0.7",
@@ -35,6 +33,7 @@ dev = [
 
 [tool.uv]
 package = false
+default-groups = ["dev", "train"]
 
 [tool.pytest.ini_options]
 testpaths = ["ml/tests", "backend/tests"]

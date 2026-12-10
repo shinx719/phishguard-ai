@@ -33,11 +33,11 @@
 
 ## Команды
 ```bash
-uv sync --all-extras                     # Python-зависимости (Python 3.12)
+uv sync                                  # Python-зависимости (Python 3.12)
 uv run python scripts/download_data.py   # загрузка исходных датасетов
 uv run python scripts/prepare_data.py    # единый формат, очистка, разбиение
 uv run python scripts/train.py           # обучение, сравнение, сохранение артефактов
-uv run uvicorn app.main:app --app-dir backend --reload   # API на :8000
+uv run python -m uvicorn app.main:app --app-dir backend --reload   # API на :8000
 cd frontend && npm ci && npm run dev     # UI на :5173
 uv run pytest                            # тесты Python (ml + backend)
 uv run ruff check .                      # линтер Python
