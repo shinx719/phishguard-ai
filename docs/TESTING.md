@@ -79,7 +79,12 @@ Docker локально не запускался (Docker Desktop не уста�
 
 ### CI
 
-GitHub Actions, запуск [48631477639](https://github.com/shinx719/phishguard-ai/actions/runs/48631477639)
+Последний запуск для v1.1.0 — [48734591625](https://github.com/shinx719/phishguard-ai/actions/runs/48734591625)
+(коммит 5cbb7b2, 11.12.2026): все три задания успешны. Задание Docker сначала упало с 404 при
+загрузке модели: тег v1.1.0 был создан после старта CI. После создания релиза задание
+перезапущено и прошло: `model_version: 1.1.0`, анализ через nginx → `phishing 0.9981 high`.
+
+Предыдущий запуск для v1.0.0 — [48631477639](https://github.com/shinx719/phishguard-ai/actions/runs/48631477639)
 (коммит «fix(ci): wait loop…», 10.12.2026): все три задания успешны.
 
 | Задание | Результат |
