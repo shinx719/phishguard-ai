@@ -56,6 +56,24 @@
       "sha256": "9bbf3188fdad81495d8e82825648b9b63b53fc86841a3d26c02629990b233cc3",
       "provider": "Mishra, Soni. SMS Phishing Dataset for Machine Learning and Pattern Recognition. Mendeley Data, V1, doi:10.17632/f45bkkt8pr.1",
       "license": "CC BY 4.0"
+    },
+    {
+      "name": "alt_gnome_telegram",
+      "file": "alt_gnome_telegram_spam.parquet",
+      "url": "https://huggingface.co/datasets/alt-gnome/telegram-spam/resolve/af298cd351ce1d257ae789571f649d4d94d2cdd6/data/train-00000-of-00001.parquet",
+      "sha256": "b496e7fdc413bed25a510e7d019f35056fa30629cf76f3df45266ff8c5a22238",
+      "provider": "Hugging Face dataset alt-gnome/telegram-spam (revision af298cd)",
+      "license": "CC0 1.0",
+      "use": "RU evaluation only: not_spam part as real native Russian legitimate messages"
+    },
+    {
+      "name": "zhiznmart",
+      "file": "zhiznmart_messages.csv",
+      "url": "https://huggingface.co/datasets/necrasov-ilya/zhiznmart-spam-classification/resolve/2e34554d3ae2895afe95b2e1c720114ab1f18d26/messages.csv",
+      "sha256": "293f002a064a3323a79fb63ea1c08856e511d7a748b226b583118c4a8cefa8cd",
+      "provider": "Hugging Face dataset necrasov-ilya/zhiznmart-spam-classification (revision 2e34554)",
+      "license": "CC BY 4.0",
+      "use": "RU evaluation only: label 0 as real native Russian legitimate messages (anonymized by the publisher)"
     }
   ]
 }

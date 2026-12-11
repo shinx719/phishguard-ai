@@ -55,6 +55,11 @@ def test_detect_script_language():
     assert detect_script_language("Your account is locked") == "en"
     assert detect_script_language("Ваш account заблокирован, verify now please") == "mixed"
     assert detect_script_language("12345 !!!") == "unknown"
+    # links and addresses do not turn a Russian message into "mixed"
+    assert (
+        detect_script_language("Карта заблокирована: https://secure-bank-login.example.com/verify")
+        == "ru"
+    )
 
 
 def test_truncate_texts():

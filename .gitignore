@@ -25,6 +25,11 @@ data/raw/*
 !data/raw/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
+data/interim/
+# Volunteer messages for the independent test: local only, never committed
+data/external/*
+!data/external/README.md
+!data/external/template.csv
 models/*
 !models/README.md
 !models/model_card.json

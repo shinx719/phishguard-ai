@@ -16,11 +16,20 @@ from app.errors import ApiError
 from app.schemas import AppSettings, ErrorResponse, HealthResponse
 
 router = APIRouter()
-LIMITATIONS = [
-    "Модель обучена только на англоязычных сообщениях; для русского и других языков её "
+LANGUAGE_LIMITATION = {
+    "en": "Модель обучена только на англоязычных сообщениях; для русского и других языков её "
     "оценка ненадёжна — в этом случае (и для текста без слов из словаря модели) выводится "
     "предупреждение, уровень риска устанавливается как «средний» и следует ориентироваться "
     "на эвристические индикаторы.",
+    "en+ru": "Русскоязычная часть модели обучена на машинном переводе английских корпусов. "
+    "На реальных русских сообщениях проверена только доля ложных срабатываний (легитимные "
+    "сообщения из открытого Telegram-чата); полнота на реальном русском фишинге не измерена, "
+    "поэтому для русского текста выводится предупреждение. Русские служебные уведомления "
+    "(заказы, коды подтверждения) модель часто ошибочно относит к фишингу: таких легитимных "
+    "сообщений в переведённых корпусах почти нет. Для других языков и для текста "
+    "без слов из словаря модели уровень риска устанавливается как «средний».",
+}
+LIMITATIONS = [
     "Обучающие корпуса в основном старые (Enron, SpamAssassin — 2000-е годы, Nazario — "
     "до 2022 г.): современные приёмы мошенников могут быть представлены слабо.",
     "Легитимные и фишинговые письма взяты из разных корпусов, поэтому модель может частично "
@@ -78,7 +87,10 @@ def model_info(request: Request, config: Settings = Depends(get_config)) -> dict
         "dataset_statistics": dataset.get("statistics"),
         "dataset_cleaning": dataset.get("cleaning"),
         "dataset_leakage": dataset.get("leakage"),
-        "limitations": LIMITATIONS,
+        "limitations": [
+            LANGUAGE_LIMITATION["en+ru" if "ru" in detector.languages else "en"],
+            *LIMITATIONS,
+        ],
     }
 
 
@@ -107,6 +119,68 @@ def model_metrics(config: Settings = Depends(get_config)) -> dict:
         "comparison": comparison.get("models"),
         "ablation": ablation.get("rows"),
         "error_counts": {k: len(v) for k, v in errors.items() if isinstance(v, list)},
+        "bilingual": _bilingual_summary(_read_json(directory / "ru_experiments.json")),
+    }
+
+
+EVAL_SETS = ("en_test", "ru_test", "ru_live", "ru_unk", "ru_spam")
+EXPERIMENTS = {
+    "EXP-01_en_model": "EXP-01: англоязычная модель v1.0",
+    "EXP-02_ru_svm": "EXP-02: LinearSVM, только RU",
+    "EXP-03_ru_logreg": "EXP-03: Logistic Regression, только RU",
+    "EXP-04_joint_linear_svm": "EXP-04: LinearSVM, EN+RU",
+    "EXP-04_joint_logistic_regression": "EXP-04: Logistic Regression, EN+RU",
+    "EXP-04_joint_linear_svm_balanced": "EXP-04: LinearSVM, EN+RU, выравнивание долей классов",
+    "EXP-04_joint_logistic_regression_balanced": (
+        "EXP-04: Logistic Regression, EN+RU, выравнивание долей классов"
+    ),
+}
+
+
+def _bilingual_summary(report: dict | None) -> dict | None:
+    """Compact view of scripts/experiments_ru.py results for the UI (None if not run)."""
+    if not report:
+        return None
+    keep = (
+        "precision",
+        "recall",
+        "f1",
+        "roc_auc",
+        "pr_auc",
+        "false_positive_rate",
+        "brier_score",
+        "flagged_as_phishing",
+        "n",
+        "support",
+    )
+
+    def slim(res: dict) -> dict:
+        return {k: {m: v[m] for m in keep if m in v} for k, v in res.items() if k in EVAL_SETS}
+
+    rows = [
+        {"key": key, "title": title, "results": slim(report[key]["results"])}
+        for key, title in EXPERIMENTS.items()
+        if key in report
+    ]
+    e5 = (report.get("EXP-05_multilingual_e5") or {}).get("results", {})
+    for name, title in (
+        ("en_only", "EXP-05: multilingual-e5, обучение только EN"),
+        ("joint", "EXP-05: multilingual-e5, EN+RU"),
+    ):
+        if name in e5:
+            rows.append({"key": f"EXP-05_{name}", "title": title, "results": slim(e5[name])})
+    final = report.get("final_joint_model") or {}
+    return {
+        "generated_at": report.get("generated_at"),
+        "data": report.get("data"),
+        "experiments": rows,
+        "final": {
+            "model_key": final.get("model_key"),
+            "results": slim(final),
+            "risk_levels": {k: final[k].get("risk_levels") for k in EVAL_SETS if k in final},
+            "paired_test_agreement": final.get("paired_test_agreement"),
+            "latency_ms_per_message": final.get("latency_ms_per_message"),
+        },
     }
 
 

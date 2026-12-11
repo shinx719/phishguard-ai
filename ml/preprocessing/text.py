@@ -114,9 +114,12 @@ def truncate_texts(texts) -> list[str]:
 def detect_script_language(text: str) -> str:
     """Rough language guess by alphabet: 'ru', 'en', 'mixed' or 'unknown'.
 
-    This is a script heuristic, not a language identifier: Latin text is assumed
-    English because every training corpus is documented as English-language.
+    This is a script heuristic, not a language identifier: Latin text is assumed English
+    because the Latin-script training corpora are English. URLs and e-mail addresses are
+    ignored, so a Russian message with a link is still detected as Russian.
     """
+    # Addresses are Latin by construction and say nothing about the message language.
+    text = URL_RE.sub(" ", EMAIL_RE.sub(" ", text))
     cyrillic = latin = 0
     for ch in text:
         if not ch.isalpha():

@@ -1,3 +1,5 @@
+import json
+
 import pytest
 
 from .conftest import write_metrics
@@ -178,6 +180,32 @@ def test_model_info_and_metrics(client, metrics_dir):
     write_metrics(metrics_dir)
     metrics = client.get("/api/v1/model/metrics").json()
     assert metrics["final_model"]["model_key"] == "logistic_regression"
+    assert metrics["bilingual"] is None
+    assert "английских" not in info["limitations"][0]  # EN-only model: EN-only wording
+    assert "только на англоязычных" in info["limitations"][0]
+
+
+def test_bilingual_metrics_summary(client, metrics_dir):
+    write_metrics(metrics_dir)
+    result = {"f1": 0.9, "precision": 0.8, "recall": 1.0, "confusion_matrix": {}}
+    report = {
+        "generated_at": "2026-12-11T00:00:00+00:00",
+        "data": {"ru_live": 10},
+        "EXP-02_ru_svm": {
+            "results": {"ru_test": result, "ru_live": {"n": 10, "flagged_as_phishing": 0.1}}
+        },
+        "final_joint_model": {"model_key": "linear_svm", "ru_test": {**result, "risk_levels": {}}},
+    }
+    (metrics_dir / "ru_experiments.json").write_text(json.dumps(report), encoding="utf-8")
+    bilingual = client.get("/api/v1/model/metrics").json()["bilingual"]
+    assert bilingual["experiments"][0]["key"] == "EXP-02_ru_svm"
+    assert bilingual["experiments"][0]["results"]["ru_test"] == {
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.9,
+    }
+    assert bilingual["experiments"][0]["results"]["ru_live"]["flagged_as_phishing"] == 0.1
+    assert bilingual["final"]["model_key"] == "linear_svm"
 
 
 def test_missing_model_degrades_gracefully(make_client, tmp_path):

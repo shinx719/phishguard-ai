@@ -1,0 +1,20 @@
+[12:09:01] ru_tr: 8487 translated, 111 dropped (left untranslated: Latin script)
+[12:09:06] ru_tr cleaning: {'rows_before': 8376, 'dropped_empty': 0, 'dropped_too_short': 0, 'dropped_label_conflicts': 0, 'dropped_duplicates': 35, 'rows_after': 8341}
+[12:09:09] native ru cleaning: {'rows_before': 27059, 'dropped_empty': 0, 'dropped_too_short': 4, 'dropped_label_conflicts': 0, 'dropped_duplicates': 1003, 'rows_after': 26052}
+[12:09:09] data: {'en': {'train': {'0': 18125, '1': 3673}, 'val': {'0': 3884, '1': 788}, 'test': {'0': 3885, '1': 788}}, 'ru_tr': {'train': {'0': 3466, '1': 2375}, 'val': {'0': 748, '1': 503}, 'test': {'0': 738, '1': 511}}, 'ru_live': 13315, 'ru_unk': 2517, 'ru_spam': 8572}
+[12:09:44] EXP-01 EN model v1.0.0: en_test F1 0.9867 | ru_test F1 0.7406 | ru_live flagged 0.0919 | ru_unk flagged 0.2102 | ru_spam flagged 0.6080
+[12:10:13] n-grams word+char: best {'alpha': 0.015625} RU val F1 0.9818
+[12:10:21] n-grams word: best {'alpha': 0.015625} RU val F1 0.9789
+[12:10:43] n-grams char: best {'alpha': 0.015625} RU val F1 0.9768
+[12:12:03] EXP-02_ru_svm {'C': 1.0}: en_test F1 0.2941 | ru_test F1 0.9843 | ru_live flagged 0.0032 | ru_unk flagged 0.0314 | ru_spam flagged 0.1354
+[12:13:11] EXP-03_ru_logreg {'alpha': 0.015625}: en_test F1 0.1079 | ru_test F1 0.9813 | ru_live flagged 0.0046 | ru_unk flagged 0.0234 | ru_spam flagged 0.1356
+[12:16:27] EXP-04 joint linear_svm {'C': 1.0}: en_test F1 0.9866 | ru_test F1 0.9794 | ru_live flagged 0.0033 | ru_unk flagged 0.0322 | ru_spam flagged 0.2008
+[12:19:32] EXP-04 joint logistic_regression {'alpha': 0.015625}: en_test F1 0.9866 | ru_test F1 0.9785 | ru_live flagged 0.0030 | ru_unk flagged 0.0234 | ru_spam flagged 0.1821
+[12:19:32] selected joint model by validation: linear_svm {'C': 1.0}
+[12:21:00] calibrated joint linear_svm: thresholds {'low': 0.06958724529527814, 'decision': 0.664780890999505, 'high': 0.664780890999505, 'target_recall_for_low': 0.995, 'target_precision_for_high': 0.995}
+[12:21:00] final (calibrated): en_val F1 0.9904 | ru_val F1 0.9850 | en_test F1 0.9866 | ru_test F1 0.9784 | ru_live flagged 0.0034 | ru_unk flagged 0.0342 | ru_spam flagged 0.2046
+[12:21:08] paired EN/RU agreement on test: 0.9896
+[12:22:35] EXP-05 e5 en_only: C=10.0 val {'en_val': 0.97375, 'ru_val': 0.9629629629629629} | en_test F1 0.9719 ru_test F1 0.9606 ru_live flagged 0.0011
+[12:22:37] EXP-05 e5 joint: C=3.0 val {'en_val': 0.9768025078369906, 'ru_val': 0.9676787463271302} | en_test F1 0.9743 ru_test F1 0.9531 ru_live flagged 0.0032
+[12:22:43] saved joint model 1.1.0, sha256 73d01e0cf4f2a30af6b4efa3ef7d3ebffcb27786e6ccb53c9469ceae005d0f27
+[12:22:43] done in 13.7 min -> experiments\metrics\ru_experiments.json

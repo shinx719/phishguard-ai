@@ -181,6 +181,37 @@ export interface ModelMetrics {
   comparison: Record<string, ModelComparisonEntry>
   ablation: { name: string; n_features: number; val: BinaryMetrics }[]
   error_counts: Record<string, number>
+  /** Results of scripts/experiments_ru.py; null if the RU/EN experiments were not run. */
+  bilingual: BilingualSummary | null
+}
+
+/** Metrics of one model on one evaluation set (labelled sets) or flagged share (one-class sets). */
+export interface LanguageEvalResult {
+  precision?: number
+  recall?: number
+  f1?: number
+  roc_auc?: number
+  pr_auc?: number
+  false_positive_rate?: number
+  brier_score?: number
+  support?: { legitimate: number; phishing: number }
+  n?: number
+  flagged_as_phishing?: number
+}
+
+export type EvalSet = 'en_test' | 'ru_test' | 'ru_live' | 'ru_unk' | 'ru_spam'
+
+export interface BilingualSummary {
+  generated_at: string
+  data: Record<string, unknown>
+  experiments: { key: string; title: string; results: Partial<Record<EvalSet, LanguageEvalResult>> }[]
+  final: {
+    model_key: string
+    results: Partial<Record<EvalSet, LanguageEvalResult>>
+    risk_levels: Partial<Record<EvalSet, Record<string, unknown>>>
+    paired_test_agreement: { n: number; same_class: number; mean_abs_prob_diff: number } | null
+    latency_ms_per_message: number | null
+  }
 }
 
 export interface ModelInfo {
@@ -196,6 +227,8 @@ export interface ModelInfo {
   trained_at: string
   dataset: { sha256_12: string; train: number; val: number; test: number; languages: string[] }
   metrics_test: Record<string, number>
+  metrics_test_by_language?: Record<string, Record<string, number>>
+  independently_tested_languages?: string[]
   artifact_sha256: string
   dataset_sources: Record<
     string,

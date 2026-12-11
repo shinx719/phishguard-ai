@@ -22,6 +22,7 @@ dependencies = [
 # Training/data scripts only; not installed in the Docker image (--no-default-groups).
 train = [
     "matplotlib>=3.9",
+    "pyarrow>=26.0.1",
     "requests>=2.32",
 ]
 dev = [
@@ -29,6 +30,12 @@ dev = [
     "ruff>=0.7",
     "pip-audit>=2.7",
     "httpx2>=2.18.1",
+]
+# Local machine translation (EN→RU) and multilingual embeddings; opt-in: uv sync --group nlp.
+nlp = [
+    "sentencepiece>=0.2.3",
+    "torch>=2.15.0",
+    "transformers>=5.27.0",
 ]
 
 [tool.uv]
@@ -52,3 +59,13 @@ extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.File"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["ml", "app"]
+
+# CUDA build of PyTorch for the opt-in "nlp" group (local translation / embeddings).
+# macOS falls back to the CPU wheel from PyPI; the code also runs on CPU, only slower.
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu132", marker = "sys_platform == 'win32' or sys_platform == 'linux'" }]

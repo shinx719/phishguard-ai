@@ -1,0 +1,22 @@
+[12:42:58] ru_tr: 8487 translated, 111 dropped (left untranslated: Latin script)
+[12:43:00] ru_tr cleaning: {'rows_before': 8376, 'dropped_empty': 0, 'dropped_too_short': 0, 'dropped_label_conflicts': 0, 'dropped_duplicates': 35, 'rows_after': 8341}
+[12:43:01] native ru cleaning: {'rows_before': 27059, 'dropped_empty': 0, 'dropped_too_short': 4, 'dropped_label_conflicts': 0, 'dropped_duplicates': 1003, 'rows_after': 26052}
+[12:43:02] data: {'en': {'train': {'0': 18125, '1': 3673}, 'val': {'0': 3884, '1': 788}, 'test': {'0': 3885, '1': 788}}, 'ru_tr': {'train': {'0': 3466, '1': 2375}, 'val': {'0': 748, '1': 503}, 'test': {'0': 738, '1': 511}}, 'ru_live': 13315, 'ru_unk': 2517, 'ru_spam': 8572}
+[12:43:20] EXP-01 EN model v1.0.0: en_test F1 0.9867 | ru_test F1 0.7406 | ru_live flagged 0.0919 | ru_unk flagged 0.2102 | ru_spam flagged 0.6080
+[12:43:35] n-grams word+char: best {'alpha': 0.015625} RU val F1 0.9818
+[12:43:38] n-grams word: best {'alpha': 0.015625} RU val F1 0.9789
+[12:43:51] n-grams char: best {'alpha': 0.015625} RU val F1 0.9768
+[12:44:37] EXP-02_ru_svm {'C': 1.0}: en_test F1 0.2941 | ru_test F1 0.9843 | ru_live flagged 0.0032 | ru_unk flagged 0.0314 | ru_spam flagged 0.1354
+[12:45:23] EXP-03_ru_logreg {'alpha': 0.015625}: en_test F1 0.1079 | ru_test F1 0.9813 | ru_live flagged 0.0046 | ru_unk flagged 0.0234 | ru_spam flagged 0.1356
+[12:47:52] EXP-04_joint_linear_svm {'C': 1.0}: en_test F1 0.9866 | ru_test F1 0.9794 | ru_live flagged 0.0033 | ru_unk flagged 0.0322 | ru_spam flagged 0.2008
+[12:49:55] EXP-04_joint_logistic_regression {'alpha': 0.015625}: en_test F1 0.9866 | ru_test F1 0.9785 | ru_live flagged 0.0030 | ru_unk flagged 0.0234 | ru_spam flagged 0.1821
+[12:52:05] EXP-04_joint_linear_svm_balanced {'C': 3.0}: en_test F1 0.9866 | ru_test F1 0.9823 | ru_live flagged 0.0025 | ru_unk flagged 0.0310 | ru_spam flagged 0.1739
+[12:54:28] EXP-04_joint_logistic_regression_balanced {'alpha': 0.0625}: en_test F1 0.9840 | ru_test F1 0.9804 | ru_live flagged 0.0026 | ru_unk flagged 0.0199 | ru_spam flagged 0.1485
+[12:54:28] selected joint model by validation (prior-balanced): linear_svm {'C': 3.0}
+[12:55:21] calibrated joint linear_svm: thresholds {'low': 0.07180866394222998, 'decision': 0.2757138231815508, 'high': 0.6600139901459958, 'target_recall_for_low': 0.995, 'target_precision_for_high': 0.995}
+[12:55:21] final (calibrated): en_val F1 0.9918 | ru_val F1 0.9841 | en_test F1 0.9861 | ru_test F1 0.9757 | ru_live flagged 0.0147 | ru_unk flagged 0.0993 | ru_spam flagged 0.3996
+[12:55:26] paired EN/RU agreement on test: 0.9832
+[12:55:30] EXP-05 e5 en_only: C=10.0 val {'en_val': 0.97375, 'ru_val': 0.9629629629629629} | en_test F1 0.9719 ru_test F1 0.9606 ru_live flagged 0.0011
+[12:55:31] EXP-05 e5 joint: C=3.0 val {'en_val': 0.9731417863835103, 'ru_val': 0.9651046859421735} | en_test F1 0.9706 ru_test F1 0.9659 ru_live flagged 0.0014
+[12:55:36] saved joint model 1.1.0, sha256 21a4c48a0432c1ad08a44b218cd6434f1b2739004093f3881901078a917e4ea5
+[12:55:36] done in 12.7 min -> experiments\metrics\ru_experiments.json

@@ -50,6 +50,27 @@ def test_non_english_warning(toy_model_dir):
     assert len(result.warnings) >= 2
 
 
+def test_bilingual_model_accepts_russian_with_limitation_warning(bilingual_model_dir):
+    detector = PhishingDetector.load(bilingual_model_dir)
+    result = detector.analyze(
+        "Ваша карта заблокирована, подтвердите данные по ссылке http://bank-7.top срочно"
+    )
+    assert result.language == "ru"
+    assert result.model_applicable
+    assert result.is_phishing
+    assert any("машинном переводе" in w for w in result.warnings)
+    legit = detector.analyze("Привет, встреча переносится на четверг")
+    assert legit.model_applicable and not legit.is_phishing
+
+
+def test_bilingual_model_has_no_warning_for_english(bilingual_model_dir):
+    result = PhishingDetector.load(bilingual_model_dir).analyze(
+        "Your order has shipped and will arrive on Monday"
+    )
+    assert result.model_applicable
+    assert result.warnings == []
+
+
 def test_out_of_vocabulary_text_is_uncertain(toy_model_dir):
     result = PhishingDetector.load(toy_model_dir).analyze("qwzx vbnmq plokij")
     assert not result.model_applicable

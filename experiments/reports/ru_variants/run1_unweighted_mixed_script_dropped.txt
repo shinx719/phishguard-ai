@@ -1,0 +1,15 @@
+[11:47:54] n-grams word+char: best {'alpha': 0.0625} RU val F1 0.9843
+[11:48:00] n-grams word: best {'alpha': 0.015625} RU val F1 0.9813
+[11:48:20] n-grams char: best {'alpha': 0.0625} RU val F1 0.9812
+[11:49:43] EXP-02_ru_svm {'C': 1.0}: en_test F1 0.0422 | ru_test F1 0.9839 | ru_live flagged 0.0030 | ru_unk flagged 0.0298 | ru_spam flagged 0.1217
+[11:50:58] EXP-03_ru_logreg {'alpha': 0.0625}: en_test F1 0.0126 | ru_test F1 0.9819 | ru_live flagged 0.0026 | ru_unk flagged 0.0230 | ru_spam flagged 0.1326
+[11:54:37] EXP-04 joint linear_svm {'C': 3.0}: en_test F1 0.9878 | ru_test F1 0.9829 | ru_live flagged 0.0034 | ru_unk flagged 0.0334 | ru_spam flagged 0.1930
+[11:57:59] EXP-04 joint logistic_regression {'alpha': 0.015625}: en_test F1 0.9879 | ru_test F1 0.9790 | ru_live flagged 0.0033 | ru_unk flagged 0.0226 | ru_spam flagged 0.1529
+[11:57:59] selected joint model by validation: linear_svm {'C': 3.0}
+[12:00:00] calibrated joint linear_svm: thresholds {'low': 0.06870484327342861, 'decision': 0.6468252343702801, 'high': 0.6468252343702801, 'target_recall_for_low': 0.995, 'target_precision_for_high': 0.995}
+[12:00:00] final (calibrated): en_val F1 0.9911 | ru_val F1 0.9865 | en_test F1 0.9872 | ru_test F1 0.9819 | ru_live flagged 0.0040 | ru_unk flagged 0.0377 | ru_spam flagged 0.2117
+[12:00:08] paired EN/RU agreement on test: 0.9915
+[12:07:22] EXP-05 e5 en_only: C=10.0 val {'en_val': 0.97375, 'ru_val': 0.9625779625779626} | en_test F1 0.9719 ru_test F1 0.9669 ru_live flagged 0.0011
+[12:07:24] EXP-05 e5 joint: C=3.0 val {'en_val': 0.9749058971141782, 'ru_val': 0.9655172413793104} | en_test F1 0.9755 ru_test F1 0.9579 ru_live flagged 0.0033
+[12:07:27] done in 20.7 min -> experiments\metrics\ru_experiments.json
+[exited with code 0]

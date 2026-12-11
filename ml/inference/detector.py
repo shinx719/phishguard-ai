@@ -24,6 +24,15 @@ from ml.preprocessing.text import MAX_MODEL_CHARS, basic_clean, detect_script_la
 ARTIFACT_NAME = "phishguard_model.joblib"
 CARD_NAME = "model_card.json"
 TOP_K = 8
+LANGUAGE_NAMES = {"en": "английском", "ru": "русском"}
+# Shown for Russian text until the model is evaluated on real Russian phishing messages
+# (scripts/evaluate_external.py, docs/DATA_SOURCES.md, decision D-020).
+RU_LIMITATION_WARNING = (
+    "Русскоязычная часть модели обучена на машинном переводе английских сообщений и "
+    "проверена на реальных русских легитимных сообщениях, но не на реальном русском "
+    "фишинге. Служебные уведомления (заказы, коды подтверждения) она часто ошибочно считает "
+    "фишингом. Оценка для русского текста экспериментальная — проверяйте сообщение вручную."
+)
 
 
 class ModelNotAvailableError(RuntimeError):
@@ -94,6 +103,11 @@ class PhishingDetector:
         self.thresholds = card["thresholds"]
         self.version = card["model_version"]
         self.names = feature_names(self.features)
+        self.languages = list(card.get("dataset", {}).get("languages", ["en"]))
+        self.applicable_languages = set(self.languages)
+        if {"en", "ru"} <= self.applicable_languages:
+            self.applicable_languages.add("mixed")
+        self.independently_tested = set(card.get("independently_tested_languages", []))
         self.linear = linear_parameters(self.classifier)
 
     @classmethod
@@ -147,9 +161,11 @@ class PhishingDetector:
             top_legit = [self._highlight(cleaned, c) for c in negative]
 
         warnings = []
-        if language != "en":
+        if language not in self.applicable_languages:
+            names = [LANGUAGE_NAMES.get(x, x) for x in self.languages]
+            supported = " и ".join(names) + (" языках" if len(names) > 1 else " языке")
             warnings.append(
-                "Модель обучена на англоязычных сообщениях. Для текста на другом языке "
+                f"Модель обучена на сообщениях на {supported}. Для текста на другом языке "
                 "оценка модели ненадёжна — ориентируйтесь на обнаруженные индикаторы."
             )
         if known_words == 0:
@@ -166,6 +182,8 @@ class PhishingDetector:
                 "Уровень риска установлен как «средний»: результат вне области применимости "
                 "модели и требует ручной проверки."
             )
+        elif language in ("ru", "mixed") and "ru" not in self.independently_tested:
+            warnings.append(RU_LIMITATION_WARNING)
         truncated = len(text) > MAX_MODEL_CHARS
         if truncated:
             warnings.append(

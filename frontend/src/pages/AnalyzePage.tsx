@@ -7,7 +7,8 @@ import { RiskBadge } from '../components/RiskBadge'
 import { Button, EmptyState, ErrorState, PageHeader, Panel } from '../components/ui'
 import { DEMO_MESSAGES } from '../data/demoMessages'
 import { downloadCsv, toCsv } from '../lib/csv'
-import { VERDICT_LABEL, integer, formatProbability } from '../lib/format'
+import { LANGUAGE_LABEL, VERDICT_LABEL, integer, formatProbability } from '../lib/format'
+import { useAsync } from '../lib/useAsync'
 
 export const MAX_CHARS = 10_000
 
@@ -240,10 +241,17 @@ export function AnalyzePage() {
     </button>
   )
 
+  const languages = useAsync(() => api.modelInfo(), []).data?.dataset?.languages
   return (
     <>
       <PageHeader title="Анализ сообщения">
         Модель оценит вероятность фишинга и покажет, какие слова и признаки повлияли на решение.
+        {languages && (
+          <span className="mt-1 block text-sm">
+            Поддерживаемые языки: {languages.map((l) => LANGUAGE_LABEL[l] ?? l).join(', ')}
+            {languages.includes('ru') && ' (русский — экспериментально: модель обучена на машинном переводе)'}.
+          </span>
+        )}
       </PageHeader>
       <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <Panel>

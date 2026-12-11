@@ -1,5 +1,5 @@
 import { api } from '../api/client'
-import type { BinaryMetrics, GroupMetric } from '../api/types'
+import type { BilingualSummary, BinaryMetrics, EvalSet, GroupMetric, LanguageEvalResult } from '../api/types'
 import { MetricBars } from '../components/charts'
 import { ErrorState, Loading, PageHeader, Panel, Stat } from '../components/ui'
 import { dateTime, decimal, integer, percent } from '../lib/format'
@@ -68,6 +68,91 @@ function GroupTable({ groups }: { groups: Record<string, GroupMetric> }) {
   )
 }
 
+const EVAL_SETS: { key: EvalSet; title: string; note: string }[] = [
+  { key: 'en_test', title: 'Английский, тестовая выборка', note: 'реальные письма и SMS' },
+  { key: 'ru_test', title: 'Русский, тестовая выборка', note: 'машинный перевод тех же корпусов' },
+  { key: 'ru_live', title: 'Русский, реальные легитимные', note: 'открытый Telegram-чат, только легитимные' },
+  { key: 'ru_unk', title: 'Русский, чат магазина', note: 'происхождение не подтверждено, только легитимные' },
+  { key: 'ru_spam', title: 'Русский спам (диагностика)', note: 'реклама и «работа на дому», не фишинг' },
+]
+
+const cellValue = (r: LanguageEvalResult | undefined, metric: 'f1' | 'recall' | 'fpr') => {
+  if (!r) return '—'
+  if (metric === 'fpr') {
+    const value = r.false_positive_rate ?? r.flagged_as_phishing
+    return value === undefined ? '—' : percent(value)
+  }
+  const value = r[metric]
+  return value === undefined ? '—' : decimal(value)
+}
+
+function LanguageQuality({ summary }: { summary: BilingualSummary }) {
+  const results = summary.final.results
+  const paired = summary.final.paired_test_agreement
+  return (
+    <Panel title="Качество по языкам"
+      description="Итоговая модель после калибровки. Для наборов, где есть только легитимные сообщения, вместо F1 указана доля ложных срабатываний. Для спама это доля сообщений, ошибочно отнесённых к фишингу.">
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead className="text-left text-xs text-muted">
+            <tr className="border-b border-line">
+              <th className="py-2 pr-3 font-medium">Набор</th>
+              <th className="py-2 pr-3 text-right font-medium">F1</th>
+              <th className="py-2 pr-3 text-right font-medium">Полнота</th>
+              <th className="py-2 text-right font-medium">Ложные срабатывания</th>
+            </tr>
+          </thead>
+          <tbody>
+            {EVAL_SETS.filter((s) => results[s.key]).map((s) => (
+              <tr key={s.key} className="border-b border-line last:border-0">
+                <td className="py-2 pr-3">{s.title}<span className="block text-xs text-muted">{s.note}</span></td>
+                <td className="py-2 pr-3 text-right">{cellValue(results[s.key], 'f1')}</td>
+                <td className="py-2 pr-3 text-right">{cellValue(results[s.key], 'recall')}</td>
+                <td className="py-2 text-right">{cellValue(results[s.key], 'fpr')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="mt-4 text-sm text-muted">
+        Полнота на реальном русском фишинге не измерена: открытых наборов таких сообщений с подтверждённой
+        лицензией нет (см. docs/DATA_SOURCES.md).
+        {paired && ` Одно и то же сообщение в оригинале и в переводе получает одинаковый класс в ${percent(paired.same_class)} случаев (${integer(paired.n)} пар из тестовой выборки).`}
+      </p>
+    </Panel>
+  )
+}
+
+function ExperimentsTable({ summary }: { summary: BilingualSummary }) {
+  return (
+    <Panel title="Эксперименты EXP-01…EXP-05"
+      description="Все модели оценены на одних и тех же наборах. Модель выбиралась по F1 на валидационных выборках EN и RU; тестовые и реальные русские наборы в выборе не участвовали.">
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead className="text-left text-xs text-muted">
+            <tr className="border-b border-line">
+              <th className="py-2 pr-3 font-medium">Эксперимент</th>
+              <th className="py-2 pr-3 text-right font-medium">F1, EN</th>
+              <th className="py-2 pr-3 text-right font-medium">F1, RU (перевод)</th>
+              <th className="py-2 text-right font-medium">Ложные срабатывания, реальный RU</th>
+            </tr>
+          </thead>
+          <tbody>
+            {summary.experiments.map((e) => (
+              <tr key={e.key} className="border-b border-line last:border-0">
+                <td className="py-2 pr-3">{e.title}</td>
+                <td className="py-2 pr-3 text-right">{cellValue(e.results.en_test, 'f1')}</td>
+                <td className="py-2 pr-3 text-right">{cellValue(e.results.ru_test, 'f1')}</td>
+                <td className="py-2 text-right">{cellValue(e.results.ru_live, 'fpr')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </Panel>
+  )
+}
+
 export function ModelPage() {
   const info = useAsync(() => api.modelInfo(), [])
   const metrics = useAsync(() => api.modelMetrics(), [])
@@ -78,6 +163,9 @@ export function ModelPage() {
   const card = info.data
   const final = metrics.data.final_model
   const test = final.test_calibrated
+  const bilingual = card.dataset.languages.includes('ru') ? metrics.data.bilingual : null
+  const deployed = card.metrics_test
+  const latency = bilingual?.final.latency_ms_per_message ?? final.end_to_end_ms_per_message
   const rows = Object.entries(metrics.data.comparison)
   const chartData = rows.map(([, m]) => ({
     model: m.title.replace(' (LinearSVC)', '').replace('Naive Bayes', 'NB'),
@@ -88,18 +176,28 @@ export function ModelPage() {
     <>
       <PageHeader title="Модель искусственного интеллекта">
         Все значения загружаются из результатов эксперимента{' '}
-        <code className="text-sm">scripts/train.py</code> от {dateTime(metrics.data.generated_at)}.
+        <code className="text-sm">scripts/train.py</code> от {dateTime(metrics.data.generated_at)}
+        {bilingual && <> и <code className="text-sm">scripts/experiments_ru.py</code> от {dateTime(bilingual.generated_at)}</>}.
       </PageHeader>
       <div className="space-y-6">
         <Panel title={`${card.algorithm}, версия ${card.model_version}`}
           description={`Признаки: TF-IDF слов и биграмм + символьные n-граммы (${integer(card.n_features)} признаков). Вероятность откалибрована методом Платта на валидационной выборке.`}>
           <dl className="grid grid-cols-2 gap-6 md:grid-cols-3 xl:grid-cols-6">
-            <Stat label="F1 (тест)" value={decimal(test.f1)} />
-            <Stat label="Precision" value={decimal(test.precision)} />
-            <Stat label="Recall" value={decimal(test.recall)} />
-            <Stat label="ROC-AUC" value={decimal(test.roc_auc, 4)} />
-            <Stat label="PR-AUC" value={decimal(test.pr_auc, 4)} />
-            <Stat label="Время на сообщение" value={`${decimal(final.end_to_end_ms_per_message, 1)} мс`} />
+            <Stat label={bilingual ? 'F1, английский' : 'F1 (тест)'} value={decimal(deployed.f1)} />
+            {bilingual ? (
+              <>
+                <Stat label="F1, русский (перевод)" value={cellValue(bilingual.final.results.ru_test, 'f1')} />
+                <Stat label="Ложные срабатывания, реальный RU" value={cellValue(bilingual.final.results.ru_live, 'fpr')} />
+              </>
+            ) : (
+              <>
+                <Stat label="Precision" value={decimal(deployed.precision)} />
+                <Stat label="Recall" value={decimal(deployed.recall)} />
+              </>
+            )}
+            <Stat label="ROC-AUC, EN" value={decimal(deployed.roc_auc, 4)} />
+            <Stat label="PR-AUC, EN" value={decimal(deployed.pr_auc, 4)} />
+            <Stat label="Время на сообщение" value={`${decimal(latency, 1)} мс`} />
           </dl>
           <p className="mt-4 text-sm text-muted">
             Обучающая выборка: {integer(card.dataset.train)} сообщений, валидационная —{' '}
@@ -107,11 +205,26 @@ export function ModelPage() {
             {percent(card.thresholds.decision)}; зоны риска: низкий &lt; {percent(card.thresholds.low)}, высокий ≥{' '}
             {percent(card.thresholds.high)}. Итоговая модель выбрана по максимальному F1 на валидационной выборке
             (при равенстве — по полноте); тестовая выборка в выборе не участвовала.
+            {bilingual && ` Языки: английский и русский. Русская часть обучена на машинном переводе английских корпусов.`}
           </p>
         </Panel>
 
+        {bilingual && (
+          <>
+            <LanguageQuality summary={bilingual} />
+            <ExperimentsTable summary={bilingual} />
+            <div className="pt-4">
+              <h2 className="text-lg font-semibold">Базовое исследование: англоязычная модель v1.0</h2>
+              <p className="mt-1 text-sm text-muted">
+                Ниже приведены результаты <code>scripts/train.py</code>: сравнение пяти алгоритмов, абляция и анализ
+                по источникам. На них основан выбор признаков и алгоритма двуязычной модели.
+              </p>
+            </div>
+          </>
+        )}
+
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
-          <Panel title="Матрица ошибок" description="Итоговая модель на тестовой выборке, после калибровки.">
+          <Panel title="Матрица ошибок" description={bilingual ? 'Англоязычная модель v1.0 на тестовой выборке, после калибровки.' : 'Итоговая модель на тестовой выборке, после калибровки.'}>
             <ConfusionMatrix m={test} />
           </Panel>
           <Panel title="Распределение уровней риска" description="Сколько сообщений тестовой выборки попало в каждую зону.">

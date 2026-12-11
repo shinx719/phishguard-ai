@@ -61,26 +61,36 @@ UI (`frontend/src`):
 
 ## Результаты
 
-Последний локальный запуск — 10.12.2026, Windows 11, Python 3.12.16, Node 22:
+Последний локальный запуск — 11.12.2026, Windows 11, Python 3.12.16, Node 22:
 
 | Команда | Результат |
 |---|---|
-| `uv run pytest -q` | 70 passed (38 ML + 32 API) |
+| `uv run pytest -q` | 73 passed (40 ML + 33 API) |
 | `uv run ruff check .` / `uv run ruff format --check .` | All checks passed / 68 files already formatted |
 | `npm run lint` (oxlint) | 0 предупреждений, 0 ошибок |
 | `npm run typecheck` | без ошибок |
 | `npm run test` | 13 passed (3 файла) |
 | `npm run build` | успешно |
-| `pip-audit` (через `uv export`) | No known vulnerabilities found |
+| `pip-audit` (через `uv export`, все группы) | No known vulnerabilities found; `torch 2.15.0+cu132` пропущен: CUDA-сборки нет на PyPI |
 | `npm audit --omit=dev` | 0 vulnerabilities |
 
-Docker локально **не проверялся**: Docker Desktop на машине разработки не установлен, а в WSL
-нет доступа к сокету Docker. Сборка образов и запуск Compose проверяются заданием `docker` в
-GitHub Actions — результат см. в разделе «CI».
+Docker локально не запускался (Docker Desktop не установлен, в WSL нет доступа к сокету);
+сборка образов и запуск Compose проверены в GitHub Actions — см. «CI».
 
 ### CI
 
-<!-- CI_RESULT -->
+GitHub Actions, запуск [48631477639](https://github.com/shinx719/phishguard-ai/actions/runs/48631477639)
+(коммит «fix(ci): wait loop…», 10.12.2026): все три задания успешны.
+
+| Задание | Результат |
+|---|---|
+| Python (ruff, pytest, pip-audit) | success |
+| Frontend (oxlint, tsc, vitest, build, npm audit) | success |
+| Docker build and smoke test | success: образы собраны, `/api/v1/health` → `status: ok, model_loaded: true`; анализ через nginx → `phishing 0.9988 high` |
+
+Предыдущий запуск упал на задании Docker из-за ошибки в самом скрипте ожидания
+(`curl | tee` возвращал код `tee`, цикл завершался на первой неудачной попытке, пока nginx
+стартовал); исправлено.
 
 ### Ручная проверка в браузере
 
@@ -108,3 +118,20 @@ GitHub Actions — результат см. в разделе «CI».
   обучении (`end_to_end_ms_per_message`);
 - доступность проверена вручную (клавиатура, подписи, контраст токенов), без автоматического
   аудита (axe).
+
+## Двуязычная модель (v1.1.0)
+
+Добавлены проверки:
+- `test_bilingual_model_accepts_russian_with_limitation_warning`,
+  `test_bilingual_model_has_no_warning_for_english`: языки берутся из карточки модели,
+  русский текст считается применимым, но получает предупреждение (D-022). Для них в
+  `conftest.py` есть фикстура `bilingual_model_dir`.
+- `test_detect_script_language`: русское сообщение со ссылкой определяется как `ru`.
+- `test_bilingual_metrics_summary` (API): сводка `ru_experiments.json` в `/model/metrics`; для
+  англоязычной модели — прежний текст ограничения.
+- Скрипт `scripts/evaluate_external.py` проверен вручную на тестовом CSV из шести строк
+  (шаблонные и строки без согласия отброшены, в отчёт попадают только метрики); файл удалён.
+- Браузер (11.12.2026): страница «Модель ИИ» показывает версию 1.1.0, таблицу качества по
+  языкам и EXP-01…05; страница анализа — поддерживаемые языки; русский пример легитимного
+  уведомления получает «Фишинг, высокий риск» с предупреждением — это задокументированная
+  ошибка модели (`ML_EXPERIMENTS.md`, раздел 11.7).

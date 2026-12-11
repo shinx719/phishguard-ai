@@ -21,6 +21,7 @@ class FeatureConfig:
     stop_words: str | None = None  # None or "english"
     word_ngram_max: int = 2
     word_max_features: int = 100_000
+    use_word: bool = True
     use_char: bool = True
     char_max_features: int = 100_000
     use_stats: bool = True
@@ -36,21 +37,23 @@ def build_feature_pipeline(config: FeatureConfig | None = None) -> Pipeline:
     """
     config = config or FeatureConfig()
     preprocessor = PREPROCESSORS[config.preprocessing]
-    parts: list[tuple[str, object]] = [
-        (
-            "word",
-            TfidfVectorizer(
-                preprocessor=preprocessor,
-                ngram_range=(1, config.word_ngram_max),
-                min_df=2,
-                max_df=0.95,
-                sublinear_tf=True,
-                max_features=config.word_max_features,
-                stop_words=config.stop_words,
-                dtype=np.float32,
-            ),
+    parts: list[tuple[str, object]] = []
+    if config.use_word:
+        parts.append(
+            (
+                "word",
+                TfidfVectorizer(
+                    preprocessor=preprocessor,
+                    ngram_range=(1, config.word_ngram_max),
+                    min_df=2,
+                    max_df=0.95,
+                    sublinear_tf=True,
+                    max_features=config.word_max_features,
+                    stop_words=config.stop_words,
+                    dtype=np.float32,
+                ),
+            )
         )
-    ]
     if config.use_char:
         parts.append(
             (

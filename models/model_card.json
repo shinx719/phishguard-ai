@@ -1,6 +1,6 @@
 {
-  "name": "PhishGuard AI phishing classifier",
-  "model_version": "1.0.0",
+  "name": "PhishGuard AI phishing classifier (RU/EN)",
+  "model_version": "1.1.0",
   "model_key": "linear_svm",
   "algorithm": "Linear SVM (LinearSVC)",
   "params": {
@@ -11,38 +11,75 @@
     "stop_words": null,
     "word_ngram_max": 2,
     "word_max_features": 100000,
+    "use_word": true,
     "use_char": true,
     "char_max_features": 100000,
     "use_stats": false
   },
   "n_features": 200000,
   "thresholds": {
-    "low": 0.10279961641099883,
-    "decision": 0.2702399325755347,
-    "high": 0.46157445237506006,
+    "low": 0.12563116664536514,
+    "decision": 0.6133157544263986,
+    "high": 0.6133157544263986,
     "target_recall_for_low": 0.995,
     "target_precision_for_high": 0.995
   },
-  "calibration": "sigmoid (Platt) on validation split, FrozenEstimator",
-  "trained_at": "2026-12-10T16:46:37+00:00",
+  "trained_at": "2026-12-11T06:56:27+00:00",
+  "calibration": "sigmoid (Platt) on joint EN+RU validation split, FrozenEstimator",
   "dataset": {
-    "sha256_12": "e10f4c142b65",
-    "train": 21798,
-    "val": 4672,
-    "test": 4673,
+    "sha256_12": "fdba133da7ee",
+    "train": 27639,
+    "val": 5572,
+    "test": 5922,
     "languages": [
-      "en"
-    ]
+      "en",
+      "ru"
+    ],
+    "by_language": {
+      "en": {
+        "train": 21798,
+        "val": 4672,
+        "test": 4673
+      },
+      "ru": {
+        "train": 5841,
+        "val": 1251,
+        "test": 1249
+      }
+    },
+    "ru_provenance": "translated (machine translation of the EN corpus)",
+    "translation_model": "Helsinki-NLP/opus-mt-en-ru@bb09c99"
   },
   "metrics_test": {
-    "accuracy": 0.995506098865825,
-    "precision": 0.9872935196950444,
-    "recall": 0.9860406091370558,
-    "f1": 0.9866666666666667,
-    "roc_auc": 0.9997367200412886,
-    "pr_auc": 0.9989392436069897,
-    "brier_score": 0.003282072885952582
+    "accuracy": 0.9959340894500321,
+    "precision": 0.9948519948519948,
+    "recall": 0.9809644670050761,
+    "f1": 0.9878594249201278,
+    "roc_auc": 0.9997886574028706,
+    "pr_auc": 0.9991111076513803,
+    "brier_score": 0.0032373810134602413
   },
+  "metrics_test_by_language": {
+    "en": {
+      "accuracy": 0.9959340894500321,
+      "precision": 0.9948519948519948,
+      "recall": 0.9809644670050761,
+      "f1": 0.9878594249201278,
+      "roc_auc": 0.9997886574028706,
+      "pr_auc": 0.9991111076513803,
+      "brier_score": 0.0032373810134602413
+    },
+    "ru": {
+      "accuracy": 0.9855884707766213,
+      "precision": 0.9881188118811881,
+      "recall": 0.9765166340508806,
+      "f1": 0.9822834645669292,
+      "roc_auc": 0.997297927969495,
+      "pr_auc": 0.9969451242280415,
+      "brier_score": 0.013394574504879473
+    }
+  },
+  "independently_tested_languages": [],
   "environment": {
     "python": "3.12.16",
     "platform": "Windows-11-10.0.26300-SP0",
@@ -52,6 +89,7 @@
     "numpy": "2.5.5",
     "pandas": "3.1.2"
   },
+  "metrics_ru_live_fpr": 0.0031543372136687946,
   "artifact": "phishguard_model.joblib",
-  "artifact_sha256": "63fea96313e4c0287a659370478a159005a3a8fc38869d6e569d2a1a5dfa6153"
+  "artifact_sha256": "cb5682fa51c9859e54d87b8f370fcc1a0a926221f4cc5bed8c2cfecdedc8f1f3"
 }

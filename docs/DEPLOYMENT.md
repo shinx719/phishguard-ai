@@ -31,7 +31,8 @@ cd frontend && npm run dev                                   # UI: http://localh
 ```
 
 Vite проксирует `/api` на `127.0.0.1:8000`, поэтому интерфейс открывается по адресу
-`http://localhost:5173`.
+`http://localhost:5173`. Если порт 8000 занят (например, сервисом WSL), запустите API на
+другом порту и передайте адрес Vite: `PHISHGUARD_API_URL=http://127.0.0.1:8011 npm run dev`.
 
 Если модели нет, API всё равно стартует: `/api/v1/health` вернёт `status: degraded` и
 понятное сообщение, `/analyze` — ошибку 503 `model_unavailable`.
